@@ -20,7 +20,8 @@ Complete brand identity system, Light & Dark design tokens, corporate stationery
 
 ## Quick Links
 
-- **Interactive Brand Portal (Light & Dark Switcher):** [`final-assets/outputs/index.html`](./final-assets/outputs/index.html)
+- **Live Brand Portal (GitHub Pages):** https://sofiullah-iqbal-kiron.github.io/IDSL-Assets/
+- **Interactive Brand Portal (Local / Repo):** [`final-assets/outputs/index.html`](./final-assets/outputs/index.html)
 - **Master Brand Identity Book (8-Page PDF):** [`final-assets/outputs/brand-book/IDSL-Brand-Book.pdf`](./final-assets/outputs/brand-book/IDSL-Brand-Book.pdf)
 - **Concise Usage Guidelines:** [`final-assets/outputs/brand-guidelines.md`](./final-assets/outputs/brand-guidelines.md)
 - **Logo Showcase Board:** [`final-assets/outputs/presentation.html`](./final-assets/outputs/presentation.html)
