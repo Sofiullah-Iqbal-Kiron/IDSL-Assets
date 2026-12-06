@@ -1,0 +1,97 @@
+{
+  "brand": {
+    "shortName": "IDSL",
+    "fullName": "Isaac Digital Solution Lab",
+    "tagline": "let’s fix your issues together",
+    "taglinePlain": "let's fix your issues together",
+    "summary": "Dhaka-based software engineering & IT service partner building websites, custom software, and automation with hands-on collaborative support.",
+    "location": "Tekerhati, Kamrangirchar, Dhaka 1211, Bangladesh",
+    "cityCountry": "Dhaka, Bangladesh",
+    "founded": "2026"
+  },
+  "contact": {
+    "website": "https://idsl.com.bd",
+    "websiteDisplay": "idsl.com.bd",
+    "email": "hello@idsl.com.bd",
+    "supportEmail": "support@idsl.com.bd",
+    "phone": "+880 1XXX-XXXXXX",
+    "socials": {
+      "linkedin": "linkedin.com/company/idsl-bd",
+      "github": "github.com/idsl-bd",
+      "facebook": "fb.com/idsl.bd",
+      "instagram": "@idsl.bd",
+      "x": "@idsl_bd",
+      "youtube": "@idsl-bd"
+    }
+  },
+  "samplePerson": {
+    "name": "Isaac Rahman",
+    "role": "Founder & Principal Engineer",
+    "email": "isaac@idsl.com.bd",
+    "phone": "+880 1XXX-XXXXXX",
+    "employeeId": "IDSL-001",
+    "department": "Engineering & Architecture",
+    "bloodGroup": "O+"
+  },
+  "services": [
+    {
+      "num": "01",
+      "title": "Web & Full-Stack Engineering",
+      "short": "Fast websites, client portals, e-commerce, and custom web apps engineered for reliability."
+    },
+    {
+      "num": "02",
+      "title": "Business Automation & AI",
+      "short": "Workflow automation, ERP/CRM integrations, and internal tooling that eliminate manual bottlenecks."
+    },
+    {
+      "num": "03",
+      "title": "Hands-On IT & Tech Support",
+      "short": "Approachable Dhaka engineers working side by side with your team from deployment to long-term care."
+    }
+  ],
+  "palette": {
+    "core": {
+      "deepNavy": { "hex": "#0E2148", "rgb": "14, 33, 72", "hsl": "220, 67%, 17%", "cmyk": "96, 82, 34, 48", "pantone": "282 C", "role": "Primary anchor, wordmark & dark brand canvas" },
+      "cyanSky": { "hex": "#18A4E0", "rgb": "24, 164, 224", "hsl": "198, 81%, 49%", "cmyk": "76, 17, 0, 0", "pantone": "2995 C", "role": "Active partner hook, interactive accents & highlights" },
+      "warmOrange": { "hex": "#FF7A1C", "rgb": "255, 122, 28", "hsl": "25, 100%, 55%", "cmyk": "0, 62, 92, 0", "pantone": "1505 C", "role": "Slanted Spark-S ('Solution'), focal energy & primary CTA" },
+      "coolSlate": { "hex": "#475569", "rgb": "71, 85, 105", "hsl": "215, 19%, 35%", "cmyk": "66, 52, 37, 21", "pantone": "7545 C", "role": "Secondary body copy & supporting captions on light" }
+    },
+    "light": {
+      "bgCanvas": "#FFFFFF",
+      "bgSubtle": "#F7F8FA",
+      "bgElevated": "#EEF2F7",
+      "border": "#D8E1EC",
+      "textPrimary": "#0E2148",
+      "textSecondary": "#475569",
+      "textMuted": "#64748B",
+      "accentCyanText": "#0369A1",
+      "accentOrangeText": "#C2410C"
+    },
+    "dark": {
+      "bgCanvas": "#081226",
+      "bgSurface": "#0E2148",
+      "bgElevated": "#152D5E",
+      "border": "#243F78",
+      "textPrimary": "#F8FAFC",
+      "textSecondary": "#CBD5E1",
+      "textMuted": "#94A3B8",
+      "accentCyanText": "#38BDF8",
+      "accentOrangeText": "#FF8F3F"
+    },
+    "semantic": {
+      "success": { "light": "#0F766E", "dark": "#2DD4BF" },
+      "warning": { "light": "#B45309", "dark": "#FBBF24" },
+      "danger": { "light": "#BE123C", "dark": "#FB7185" },
+      "info": { "light": "#0369A1", "dark": "#38BDF8" }
+    }
+  },
+  "typography": {
+    "primary": "Manrope",
+    "mono": "JetBrains Mono",
+    "bangla": "Hind Siliguri",
+    "fallbackStack": "'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "monoStack": "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
+    "banglaStack": "'Hind Siliguri', 'Noto Sans Bengali', 'Manrope', sans-serif"
+  }
+}

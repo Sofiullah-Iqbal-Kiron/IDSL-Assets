@@ -1,0 +1,275 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandShort","type":"string","label":"Short Name","default":"IDSL"},
+    {"id":"brandFull","type":"string","label":"Full Name","default":"Isaac Digital Solution Lab"},
+    {"id":"tagline","type":"string","label":"Tagline","default":"let\u2019s fix your issues together"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/fonts/Manrope-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      :root {
+        --navy: #0e2148;
+        --navy-mid: #163268;
+        --cyan: #18a4e0;
+        --cyan-hi: #38bdf8;
+        --orange: #ff7a1c;
+        --white: #ffffff;
+        --muted: #dbeafe;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--navy);
+        font-family: "Manrope", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .bg-stage {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #163268 0%, #0e2148 64%, #091632 100%);
+      }
+      .bg-orbits {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .stage-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-group {
+        position: relative;
+        width: 1400px;
+        height: 460px;
+      }
+      .sym-slot {
+        position: absolute;
+        left: 530px;
+        top: 60px;
+        width: 340px;
+        height: 340px;
+      }
+      .lock-ring {
+        position: absolute;
+        left: 530px;
+        top: 60px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        border: 4px solid var(--cyan-hi);
+        pointer-events: none;
+      }
+      .wordmark-slot {
+        position: absolute;
+        left: 548px;
+        top: 90px;
+        width: 820px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .wm-hero {
+        font-size: 136px;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .wm-sub {
+        margin-top: 14px;
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: 0.005em;
+        color: var(--muted);
+      }
+      .wm-rule {
+        margin-top: 22px;
+        width: 112px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--orange);
+      }
+      .wm-tag {
+        margin-top: 18px;
+        font-size: 31px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: 0.015em;
+        color: var(--cyan-hi);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div class="bg-stage" data-layout-ignore></div>
+
+      <svg
+        class="bg-orbits"
+        viewBox="0 0 1920 1080"
+        width="1920"
+        height="1080"
+        data-layout-ignore
+        data-layout-allow-overflow
+      >
+        <g id="bg-rings-rot">
+          <circle cx="960" cy="540" r="460" fill="none" stroke="#18A4E0" stroke-opacity="0.08" stroke-width="2" stroke-dasharray="14 22" />
+          <circle cx="960" cy="540" r="640" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="2" />
+          <circle cx="960" cy="540" r="820" fill="none" stroke="#FF7A1C" stroke-opacity="0.06" stroke-width="2" stroke-dasharray="6 26" />
+        </g>
+      </svg>
+
+      <div id="hero-clip" class="clip stage-wrap" data-start="0" data-duration="5.95" data-track-index="0">
+        <div id="hero-mover" class="hero-group">
+          <div id="lock-ring" class="lock-ring" data-layout-ignore></div>
+
+          <div id="sym-mover" class="sym-slot">
+            <svg viewBox="0 0 256 256" width="340" height="340">
+              <g id="hook-a-g">
+                <path fill="#FFFFFF" d="M21.01 137.36A107.4 107.4 0 0 1 168.23 28.42A47.4 47.4 0 0 1 184.57 105.3A14.4 14.4 0 0 1 163.86 85.29A18.6 18.6 0 0 0 157.44 55.12A78.6 78.6 0 0 0 49.7 134.85A14.4 14.4 0 0 1 21.01 137.36Z" />
+              </g>
+              <g id="hook-b-g">
+                <path fill="#18A4E0" d="M234.99 118.64A107.4 107.4 0 0 1 87.77 227.58A47.4 47.4 0 0 1 71.43 150.7A14.4 14.4 0 0 1 92.14 170.71A18.6 18.6 0 0 0 98.56 200.88A78.6 78.6 0 0 0 206.3 121.15A14.4 14.4 0 0 1 234.99 118.64Z" />
+              </g>
+              <g id="spark-s-g">
+                <path fill="#FF7A1C" d="M132.95 100.75L140.08 107.88A2.5 2.5 0 0 1 138.96 112.06L119.91 117.17A4.6 4.6 0 0 0 116.5 121.61L116.5 121.92A4.6 4.6 0 0 0 122.29 126.36L149.51 119.07A2.5 2.5 0 0 1 151.92 119.72L155.25 123.05A7 7 0 0 1 155.25 132.95L132.95 155.25A7 7 0 0 1 123.05 155.25L115.92 148.12A2.5 2.5 0 0 1 117.04 143.94L136.09 138.83A4.6 4.6 0 0 0 139.5 134.39L139.5 134.08A4.6 4.6 0 0 0 133.71 129.64L106.49 136.93A2.5 2.5 0 0 1 104.08 136.28L100.75 132.95A7 7 0 0 1 100.75 123.05L123.05 100.75A7 7 0 0 1 132.95 100.75Z" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="wordmark-slot">
+            <div id="wm-hero" class="wm-hero" data-var-text="brandShort">IDSL</div>
+            <div id="wm-sub" class="wm-sub" data-var-text="brandFull">Isaac Digital Solution Lab</div>
+            <div id="wm-rule" class="wm-rule"></div>
+            <div id="wm-tag" class="wm-tag" data-var-text="tagline">let’s fix your issues together</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Subtle continuous ambient background orbit (4 deg/s)
+      tl.fromTo(
+        "#bg-rings-rot",
+        { rotation: 0, svgOrigin: "960 540" },
+        { rotation: 24, svgOrigin: "960 540", duration: 6, ease: "none" },
+        0
+      );
+
+      // Beat 1: Slanted Spark-S arrives sharply
+      tl.fromTo(
+        "#spark-s-g",
+        { opacity: 0, scale: 0.25, rotation: -45, svgOrigin: "128 128" },
+        { opacity: 1, scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.55, ease: "expo.out" },
+        0.06
+      );
+
+      // Beat 2: Two Orbital Swirl J-hooks orbit in together
+      tl.fromTo(
+        "#hook-a-g",
+        { opacity: 0, scale: 1.32, rotation: -120, svgOrigin: "128 128" },
+        { opacity: 1, scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.88, ease: "power4.out" },
+        0.24
+      );
+      tl.fromTo(
+        "#hook-b-g",
+        { opacity: 0, scale: 1.32, rotation: -120, svgOrigin: "128 128" },
+        { opacity: 1, scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.88, ease: "power4.out" },
+        0.32
+      );
+
+      // Lock-in energy ring pulse
+      tl.fromTo(
+        "#lock-ring",
+        { opacity: 0, scale: 0.72 },
+        { opacity: 0.55, scale: 1.12, duration: 0.22, ease: "power2.out" },
+        0.92
+      );
+      tl.to(
+        "#lock-ring",
+        { opacity: 0, scale: 1.85, duration: 0.52, ease: "expo.out" },
+        1.14
+      );
+
+      // Beat 3: Symbol glides left into horizontal lockup position
+      tl.fromTo(
+        "#sym-mover",
+        { x: 0 },
+        { x: -380, duration: 0.65, ease: "power3.inOut" },
+        1.25
+      );
+
+      // Wordmark resolves cleanly and holds dead still
+      tl.fromTo(
+        "#wm-hero",
+        { opacity: 0, x: 28, filter: "blur(10px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+        1.52
+      );
+      tl.fromTo(
+        "#wm-sub",
+        { opacity: 0, x: 22, filter: "blur(6px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "power4.out" },
+        1.76
+      );
+      tl.fromTo(
+        "#wm-rule",
+        { opacity: 0, scaleX: 0, transformOrigin: "left center" },
+        { opacity: 1, scaleX: 1, transformOrigin: "left center", duration: 0.42, ease: "expo.out" },
+        1.98
+      );
+      tl.fromTo(
+        "#wm-tag",
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" },
+        2.12
+      );
+
+      // Clean exit for YouTube cut-in
+      tl.to(
+        "#hero-mover",
+        { opacity: 0, scale: 0.94, filter: "blur(6px)", duration: 0.45, ease: "power3.in" },
+        5.35
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

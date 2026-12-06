@@ -1,0 +1,440 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandShort","type":"string","label":"Short Name","default":"IDSL"},
+    {"id":"brandFull","type":"string","label":"Full Name","default":"Isaac Digital Solution Lab"},
+    {"id":"tagline","type":"string","label":"Tagline","default":"let\u2019s fix your issues together"},
+    {"id":"location","type":"string","label":"Location","default":"Dhaka, Bangladesh"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/fonts/Manrope-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      :root {
+        --light: #f8fafc;
+        --navy: #0e2148;
+        --navy-card: #152d5e;
+        --cyan: #18a4e0;
+        --cyan-hi: #38bdf8;
+        --orange: #ff7a1c;
+        --orange-ink: #c2410c;
+        --slate: #475569;
+        --white: #ffffff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--light);
+        font-family: "Manrope", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .light-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      }
+      .beat1-stage {
+        position: absolute;
+        inset: 0;
+        padding: 110px 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .top-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 42px;
+      }
+      .top-pill-label {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+      .top-pill-sep {
+        width: 2px;
+        height: 28px;
+        background: #cbd5e1;
+      }
+      .top-pill-sub {
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--slate);
+      }
+      .b1-lines {
+        font-size: 108px;
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--navy);
+      }
+      .b1-orange {
+        color: var(--orange-ink);
+      }
+      .navy-wipe {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 42%, #163268 0%, #0e2148 64%, #091632 100%);
+      }
+      .beat2-stage {
+        position: absolute;
+        inset: 0;
+        padding: 120px 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .b2-eyebrow {
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cyan-hi);
+        margin-bottom: 18px;
+      }
+      .b2-heading {
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--white);
+        margin-bottom: 52px;
+      }
+      .cards-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+      .cap-card {
+        background: rgba(21, 45, 94, 0.85);
+        border: 2px solid rgba(56, 189, 248, 0.22);
+        border-radius: 26px;
+        padding: 44px 38px;
+      }
+      .cap-bar {
+        width: 64px;
+        height: 6px;
+        border-radius: 3px;
+        margin-bottom: 24px;
+      }
+      .cap-num {
+        font-size: 29px;
+        font-weight: 700;
+        color: var(--cyan-hi);
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+      }
+      .cap-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--white);
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+      .cap-desc {
+        font-size: 29px;
+        font-weight: 500;
+        line-height: 1.42;
+        color: #dbeafe;
+      }
+      .beat3-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .final-lockup {
+        display: flex;
+        align-items: center;
+        gap: 64px;
+      }
+      .final-wm {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .f-idsl {
+        font-size: 136px;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .f-full {
+        margin-top: 14px;
+        font-size: 44px;
+        font-weight: 600;
+        color: #dbeafe;
+      }
+      .f-rule {
+        margin-top: 22px;
+        width: 112px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--orange);
+      }
+      .f-tag {
+        margin-top: 18px;
+        font-size: 32px;
+        font-weight: 500;
+        color: var(--cyan-hi);
+      }
+      .f-loc {
+        position: absolute;
+        bottom: 64px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 29px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div class="light-bg" data-layout-ignore></div>
+
+      <!-- Beat 1: Light typographic hook (Frame 0 immediate!) -->
+      <div id="p-beat1" class="clip beat1-stage" data-start="0" data-duration="3.1" data-track-index="0" style="z-index:2;">
+        <div id="p-b1-wrap">
+          <div id="p-badge" class="top-pill">
+            <svg viewBox="0 0 256 256" width="60" height="60">
+              <path fill="#0E2148" d="M20.41 137.41A108 108 0 0 1 168.46 27.86A48 48 0 0 1 185 105.71A15 15 0 0 1 163.42 84.87A18 18 0 0 0 157.22 55.68A78 78 0 0 0 50.3 134.8A15 15 0 0 1 20.41 137.41Z" />
+              <path fill="#18A4E0" d="M235.59 118.59A108 108 0 0 1 87.54 228.14A48 48 0 0 1 71 150.29A15 15 0 0 1 92.58 171.13A18 18 0 0 0 98.78 200.32A78 78 0 0 0 205.7 121.2A15 15 0 0 1 235.59 118.59Z" />
+              <path fill="#FF7A1C" d="M132.95 99.95L140.71 107.71A2.5 2.5 0 0 1 139.59 111.89L119.91 117.17A4.6 4.6 0 0 0 116.5 121.61L116.5 121.92A4.6 4.6 0 0 0 122.29 126.36L150.14 118.9A2.5 2.5 0 0 1 152.55 119.55L156.05 123.05A7 7 0 0 1 156.05 132.95L132.95 156.05A7 7 0 0 1 123.05 156.05L115.29 148.29A2.5 2.5 0 0 1 116.41 144.11L136.09 138.83A4.6 4.6 0 0 0 139.5 134.39L139.5 134.08A4.6 4.6 0 0 0 133.71 129.64L105.86 137.1A2.5 2.5 0 0 1 103.45 136.45L99.95 132.95A7 7 0 0 1 99.95 123.05L123.05 99.95A7 7 0 0 1 132.95 99.95Z" />
+            </svg>
+            <span class="top-pill-label" data-var-text="brandShort">IDSL</span>
+            <span class="top-pill-sep"></span>
+            <span class="top-pill-sub" data-var-text="brandFull">Isaac Digital Solution Lab</span>
+          </div>
+          <div class="b1-lines">
+            <div id="p-l1">Custom Software.</div>
+            <div id="p-l2">Smart Automation.</div>
+            <div id="p-l3" class="b1-orange">Real Support.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deep Navy wipe ground -->
+      <div id="p-wipe-clip" class="clip" data-start="2.65" data-duration="7.35" data-track-index="1" style="position:absolute;inset:0;z-index:3;" data-layout-ignore>
+        <div id="p-navy-wipe" class="navy-wipe"></div>
+      </div>
+
+      <!-- Beat 2: Three modular capability cards -->
+      <div id="p-beat2" class="clip beat2-stage" data-start="3.0" data-duration="3.35" data-track-index="2" style="z-index:4;">
+        <div id="p-b2-wrap">
+          <div id="p-b2-eye" class="b2-eyebrow">Built for Growing Businesses</div>
+          <div id="p-b2-h" class="b2-heading">One technical partner, end to end.</div>
+          <div class="cards-row">
+            <div id="p-card1" class="cap-card">
+              <div class="cap-bar" style="background:#18A4E0;"></div>
+              <div class="cap-num">01</div>
+              <div class="cap-title">Web &amp; Full-Stack</div>
+              <div class="cap-desc">Fast websites, portals, and custom business software built cleanly.</div>
+            </div>
+            <div id="p-card2" class="cap-card">
+              <div class="cap-bar" style="background:#FF7A1C;"></div>
+              <div class="cap-num">02</div>
+              <div class="cap-title">Automation</div>
+              <div class="cap-desc">Workflows and integrations that remove manual bottlenecks.</div>
+            </div>
+            <div id="p-card3" class="cap-card">
+              <div class="cap-bar" style="background:#38BDF8;"></div>
+              <div class="cap-num">03</div>
+              <div class="cap-title">Hands-On Support</div>
+              <div class="cap-desc">Approachable engineers working right alongside your team.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 3: Final brand lockup -->
+      <div id="p-beat3" class="clip beat3-stage" data-start="6.25" data-duration="3.7" data-track-index="2" style="z-index:5;">
+        <div class="final-lockup">
+          <svg viewBox="0 0 256 256" width="330" height="330">
+            <g id="f-hook-a">
+              <path fill="#FFFFFF" d="M21.01 137.36A107.4 107.4 0 0 1 168.23 28.42A47.4 47.4 0 0 1 184.57 105.3A14.4 14.4 0 0 1 163.86 85.29A18.6 18.6 0 0 0 157.44 55.12A78.6 78.6 0 0 0 49.7 134.85A14.4 14.4 0 0 1 21.01 137.36Z" />
+            </g>
+            <g id="f-hook-b">
+              <path fill="#18A4E0" d="M234.99 118.64A107.4 107.4 0 0 1 87.77 227.58A47.4 47.4 0 0 1 71.43 150.7A14.4 14.4 0 0 1 92.14 170.71A18.6 18.6 0 0 0 98.56 200.88A78.6 78.6 0 0 0 206.3 121.15A14.4 14.4 0 0 1 234.99 118.64Z" />
+            </g>
+            <g id="f-spark-s">
+              <path fill="#FF7A1C" d="M132.95 100.75L140.08 107.88A2.5 2.5 0 0 1 138.96 112.06L119.91 117.17A4.6 4.6 0 0 0 116.5 121.61L116.5 121.92A4.6 4.6 0 0 0 122.29 126.36L149.51 119.07A2.5 2.5 0 0 1 151.92 119.72L155.25 123.05A7 7 0 0 1 155.25 132.95L132.95 155.25A7 7 0 0 1 123.05 155.25L115.92 148.12A2.5 2.5 0 0 1 117.04 143.94L136.09 138.83A4.6 4.6 0 0 0 139.5 134.39L139.5 134.08A4.6 4.6 0 0 0 133.71 129.64L106.49 136.93A2.5 2.5 0 0 1 104.08 136.28L100.75 132.95A7 7 0 0 1 100.75 123.05L123.05 100.75A7 7 0 0 1 132.95 100.75Z" />
+            </g>
+          </svg>
+          <div class="final-wm">
+            <div id="f-idsl" class="f-idsl" data-var-text="brandShort">IDSL</div>
+            <div id="f-full" class="f-full" data-var-text="brandFull">Isaac Digital Solution Lab</div>
+            <div id="f-rule" class="f-rule"></div>
+            <div id="f-tag" class="f-tag" data-var-text="tagline">let’s fix your issues together</div>
+          </div>
+        </div>
+        <div id="f-loc" class="f-loc" data-var-text="location">Dhaka, Bangladesh</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Beat 1: Frame 0 immediate visibility on line 1, rapid editorial cascade
+      tl.fromTo(
+        "#p-badge",
+        { opacity: 0.9, y: 0 },
+        { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" },
+        0
+      );
+      tl.fromTo(
+        "#p-l1",
+        { opacity: 1, x: 0 },
+        { opacity: 1, x: 0, duration: 0.2, ease: "none" },
+        0
+      );
+      tl.fromTo(
+        "#p-l2",
+        { opacity: 0, x: -30, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.36, ease: "power4.out" },
+        0.45
+      );
+      tl.fromTo(
+        "#p-l3",
+        { opacity: 0, x: -30, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power4.out" },
+        0.95
+      );
+
+      // Navy wipe transition from left to right
+      tl.fromTo(
+        "#p-navy-wipe",
+        { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.52, ease: "power3.inOut" },
+        2.68
+      );
+
+      // Beat 2: Three capability cards stagger in cleanly
+      tl.fromTo(
+        "#p-b2-eye",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" },
+        3.08
+      );
+      tl.fromTo(
+        "#p-b2-h",
+        { opacity: 0, y: 18, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.36, ease: "power4.out" },
+        3.18
+      );
+      tl.fromTo(
+        "#p-card1",
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        3.32
+      );
+      tl.fromTo(
+        "#p-card2",
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        3.46
+      );
+      tl.fromTo(
+        "#p-card3",
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        3.6
+      );
+
+      // Beat 2 exits cleanly
+      tl.to(
+        "#p-b2-wrap",
+        { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.34, ease: "power3.in" },
+        5.92
+      );
+
+      // Beat 3: Final Orbital Swirl + Lockup
+      tl.fromTo(
+        "#f-spark-s",
+        { opacity: 0, scale: 0.25, rotation: -45, svgOrigin: "128 128" },
+        { opacity: 1, scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.5, ease: "expo.out" },
+        6.3
+      );
+      tl.fromTo(
+        "#f-hook-a",
+        { opacity: 0, scale: 1.28, rotation: -115, svgOrigin: "128 128" },
+        { opacity: 1, scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.82, ease: "power4.out" },
+        6.42
+      );
+      tl.fromTo(
+        "#f-hook-b",
+        { opacity: 0, scale: 1.28, rotation: -115, svgOrigin: "128 128" },
+        { opacity: 1, scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.82, ease: "power4.out" },
+        6.5
+      );
+      tl.fromTo(
+        "#f-idsl",
+        { opacity: 0, x: 26, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "power4.out" },
+        6.72
+      );
+      tl.fromTo(
+        "#f-full",
+        { opacity: 0, x: 20, filter: "blur(6px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" },
+        6.92
+      );
+      tl.fromTo(
+        "#f-rule",
+        { opacity: 0, scaleX: 0, transformOrigin: "left center" },
+        { opacity: 1, scaleX: 1, transformOrigin: "left center", duration: 0.38, ease: "expo.out" },
+        7.12
+      );
+      tl.fromTo(
+        "#f-tag",
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" },
+        7.24
+      );
+      tl.fromTo(
+        "#f-loc",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "power2.out" },
+        7.45
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

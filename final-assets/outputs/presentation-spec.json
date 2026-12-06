@@ -1,0 +1,54 @@
+{
+  "brand": "Isaac Digital Solution Lab (IDSL)",
+  "tagline": "let's fix your issues together",
+  "brief": "IDSL is a Dhaka-based software company and IT service provider building websites, custom software, automation, and hands-on technical support for growing businesses.",
+  "adjectives": [
+    "approachable",
+    "trustworthy",
+    "kinetic",
+    "modular",
+    "problem-solving"
+  ],
+  "criteria": "Recognisable at 16 px; carries forward the circular embrace and dynamic loop of IDSL's original mark in a clean abstract form; distinct from Bangladeshi IT clichés and generic UI link icons; works in three colours, one colour, and reversed on navy.",
+  "industry": "software",
+  "mockups": [
+    "website",
+    "app-icon",
+    "business-card",
+    "signage",
+    "social",
+    "favicon-tab"
+  ],
+  "nav": [
+    "Solutions",
+    "Automation",
+    "Support"
+  ],
+  "brand_color": "#0E2148",
+  "tile_color": "#0E2148",
+  "greyscale": false,
+  "final": true,
+  "round": 6,
+  "concepts": [
+    {
+      "name": "Orbital Swirl · Slanted Spark-S",
+      "symbol": "digital/idsl-symbol-color.svg",
+      "lockup": "digital/idsl-horizontal-color.svg",
+      "stacked": "digital/idsl-stacked-color.svg",
+      "avatar": "web/idsl-square.svg",
+      "symbol_on_tile": "digital/idsl-symbol-on-dark.svg",
+      "symbol_on_dark": "digital/idsl-symbol-on-dark.svg",
+      "lockup_on_dark": "digital/idsl-horizontal-on-dark.svg",
+      "stacked_on_tile": "digital/idsl-stacked-on-dark.svg",
+      "stacked_on_dark": "digital/idsl-stacked-on-dark.svg",
+      "idea": "Two sweeping orbital J-hooks embrace an active S-carved diamond spark ('Solution'), expressing two partners working together until the issue is solved.",
+      "rationale": [
+        "Evolves the circular embrace and kinetic cycle of IDSL's original mark into three clean, scalable paths without clipart.",
+        "Slanted 15-deg S-cuts inside a true 45-deg diamond read simultaneously as a gem spark and an 'S' for Solution.",
+        "Sweeping 180-deg J-hooks provide strong separation from standard UI link icons and Bangladeshi IT clichés.",
+        "Includes a dedicated 16 px small-size cut (solid diamond core) and optically thinned reversed-on-navy master."
+      ]
+    }
+  ],
+  "recommendation": "Approved final direction: Orbital Swirl + Slanted Spark-S in Deep Navy (#0E2148), Cyan-Sky (#18A4E0), and Warm Orange (#FF7A1C), paired with bold IDSL + Isaac Digital Solution Lab typography."
+}

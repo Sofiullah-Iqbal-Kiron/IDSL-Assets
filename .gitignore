@@ -1,4 +1,20 @@
+# Python environment & cache
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+
+# OS / editor noise
 .DS_Store
+Thumbs.db
+*.tmp
+
+# HyperFrames local runtime caches & check artifacts
+**/.hyperframes/
+node_modules/
+
+# Duplicate local agent skill mirror (canonical copy lives in .claude/skills/)
+.agents/
+
+# Empty scratch render folder
+final-assets/renders/

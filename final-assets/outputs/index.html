@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDSL · Isaac Digital Solution Lab — Complete Brand Kit Portal</title>
+<link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+<link rel="stylesheet" href="design-system/tokens.css">
+<style>
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/manrope/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--idsl-font-sans);
+  background: var(--idsl-bg);
+  color: var(--idsl-text);
+  line-height: 1.55;
+  transition: background 240ms var(--idsl-ease), color 240ms var(--idsl-ease);
+}
+a { color: var(--idsl-accent-cyan-text); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--idsl-bg) 86%, transparent);
+  border-bottom: 1px solid var(--idsl-border);
+}
+.topbar-in {
+  max-width: 1280px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-mark img { height: 40px; }
+.logo-for-dark { display: none !important; }
+.logo-for-light { display: block !important; }
+[data-theme="dark"] .logo-for-dark { display: block !important; }
+[data-theme="dark"] .logo-for-light { display: none !important; }
+.nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+.nav a { color: var(--idsl-text-secondary); }
+.nav a:hover { color: var(--idsl-text); text-decoration: none; }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--idsl-border);
+  background: var(--idsl-bg-subtle); color: var(--idsl-text);
+  font: 700 13px var(--idsl-font-sans);
+}
+.theme-btn:hover { border-color: #18A4E0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 40px 24px 80px; }
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: 24px; padding: 48px 44px;
+  border: 1px solid var(--idsl-border);
+  background: var(--idsl-bg-subtle);
+  display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: center;
+}
+.hero::after {
+  content: ''; position: absolute; left: 0; bottom: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #0E2148, #18A4E0, #FF7A1C);
+}
+.kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--idsl-accent-orange-text); }
+.hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin: 10px 0 14px; }
+.hero p { color: var(--idsl-text-secondary); font-size: 16px; max-width: 620px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+  font-weight: 800; font-size: 14px; text-decoration: none !important;
+}
+.btn-primary { background: #FF7A1C; color: #0E2148; }
+.btn-sec { background: var(--idsl-bg-elevated); color: var(--idsl-text); border: 1px solid var(--idsl-border); }
+.hero-sym { display: flex; justify-content: center; }
+.hero-sym img { width: 170px; height: 170px; }
+section { margin-top: 54px; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.sec-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.sec-head p { font-size: 14px; color: var(--idsl-text-secondary); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; }
+.card {
+  background: var(--idsl-bg-subtle); border: 1px solid var(--idsl-border);
+  border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+}
+.preview {
+  height: 170px; display: flex; align-items: center; justify-content: center; padding: 18px;
+  border-bottom: 1px solid var(--idsl-border); background: var(--idsl-bg);
+}
+.preview.on-light { background: #FFFFFF; }
+.preview.on-dark { background: #0E2148; }
+.preview img, .preview video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.card-title { font-size: 15px; font-weight: 800; }
+.card-sub { font-size: 13px; color: var(--idsl-text-secondary); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-block; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: var(--idsl-bg-elevated); border: 1px solid var(--idsl-border); color: var(--idsl-text);
+}
+.chip:hover { border-color: #18A4E0; text-decoration: none; }
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.swatch {
+  background: var(--idsl-bg-subtle); border: 1px solid var(--idsl-border); border-radius: 14px;
+  overflow: hidden; cursor: pointer; transition: transform 160ms ease;
+}
+.swatch:hover { transform: translateY(-2px); border-color: #18A4E0; }
+.swatch-bar { height: 76px; }
+.swatch-in { padding: 12px 14px; }
+.swatch-name { font-weight: 800; font-size: 14px; }
+.swatch-hex { font-family: var(--idsl-font-mono); font-size: 13px; color: var(--idsl-accent-cyan-text); margin-top: 2px; }
+.swatch-role { font-size: 12px; color: var(--idsl-text-secondary); margin-top: 4px; }
+.toast {
+  position: fixed; bottom: 22px; right: 22px; background: #0E2148; color: #FFFFFF;
+  border: 1px solid #38BDF8; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 200ms ease; z-index: 60;
+}
+.toast.show { opacity: 1; }
+@media (max-width: 780px) { .hero { grid-template-columns: 1fr; padding: 30px 24px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand-mark">
+      <img class="logo-for-light" src="digital/idsl-horizontal-color.svg" alt="IDSL">
+      <img class="logo-for-dark" src="digital/idsl-horizontal-on-dark.svg" alt="IDSL">
+    </div>
+    <nav class="nav">
+      <a href="#logos">Logos</a>
+      <a href="#colors">Design System</a>
+      <a href="#stationery">Stationery</a>
+      <a href="#signage">Signage</a>
+      <a href="#social">Social Kit</a>
+      <a href="#motion">Motion</a>
+      <a href="#comms">Decks &amp; Dev</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button">☀️ Switch to Light Mode</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Complete Software Company Brand Kit · Light &amp; Dark Modes</div>
+      <h1>Isaac Digital Solution Lab (IDSL)</h1>
+      <p>Dhaka-based software engineering & IT service partner building websites, custom software, and automation with hands-on collaborative support. Toggle Light / Dark mode in the top-right to preview how the entire identity adapts cleanly across surfaces.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="brand-book/IDSL-Brand-Book.pdf" target="_blank">Open Brand Book (PDF)</a>
+        <a class="btn btn-sec" href="presentation.html" target="_blank">Logo Showcase Board</a>
+        <a class="btn btn-sec" href="comms-and-dev/company-profile-deck-dark.pdf" target="_blank">Pitch Deck (Dark PDF)</a>
+        <a class="btn btn-sec" href="comms-and-dev/company-profile-deck-light.pdf" target="_blank">Pitch Deck (Light PDF)</a>
+      </div>
+    </div>
+    <div class="hero-sym">
+      <img class="logo-for-light" src="digital/idsl-symbol-color.svg" alt="IDSL Symbol">
+      <img class="logo-for-dark" src="digital/idsl-symbol-on-dark.svg" alt="IDSL Symbol">
+    </div>
+  </div>
+
+  <!-- LOGOS -->
+  <section id="logos">
+    <div class="sec-head">
+      <div><h2>1. Logo Masters &amp; Web Icons</h2><p>Outlined vector SVGs + high-res transparent PNGs for Light, Dark, and 1-colour print.</p></div>
+      <a href="brand-guidelines.md" target="_blank">Read Markdown Guidelines →</a>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="preview on-light"><img src="digital/idsl-horizontal-color.svg" alt=""></div><div class="card-body"><div class="card-title">Horizontal · Light Mode</div><div class="links"><a class="chip" href="digital/idsl-horizontal-color.svg">SVG</a><a class="chip" href="digital/idsl-horizontal-color-2400.png">PNG 2400</a><a class="chip" href="digital/idsl-horizontal-tagline-color.svg">+ Tagline SVG</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><img src="digital/idsl-horizontal-on-dark.svg" alt=""></div><div class="card-body"><div class="card-title">Horizontal · Dark Mode</div><div class="links"><a class="chip" href="digital/idsl-horizontal-on-dark.svg">SVG</a><a class="chip" href="digital/idsl-horizontal-on-dark-2400.png">PNG 2400</a><a class="chip" href="digital/idsl-horizontal-tagline-on-dark.svg">+ Tagline SVG</a></div></div></div>
+      <div class="card"><div class="preview on-light"><img src="digital/idsl-stacked-tagline-color.svg" alt=""></div><div class="card-body"><div class="card-title">Stacked · Light &amp; Dark</div><div class="links"><a class="chip" href="digital/idsl-stacked-tagline-color.svg">Light SVG</a><a class="chip" href="digital/idsl-stacked-tagline-on-dark.svg">Dark SVG</a><a class="chip" href="digital/idsl-stacked-black.svg">Black SVG</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><img src="web/idsl-app-icon-1024.png" alt=""></div><div class="card-body"><div class="card-title">App Icon, Favicon &amp; PWA</div><div class="links"><a class="chip" href="web/favicon.svg">favicon.svg</a><a class="chip" href="web/favicon.ico">favicon.ico</a><a class="chip" href="web/head-snippet.html">HTML snippet</a><a class="chip" href="web/site.webmanifest">manifest</a></div></div></div>
+    </div>
+  </section>
+
+  <!-- DESIGN SYSTEM -->
+  <section id="colors">
+    <div class="sec-head">
+      <div><h2>2. Design System, Colours &amp; Patterns (Light + Dark)</h2><p>Click any colour swatch to copy its HEX code. Drop tokens directly into CSS or Tailwind.</p></div>
+      <div class="links">
+        <a class="chip" href="design-system/tokens.css">tokens.css</a>
+        <a class="chip" href="design-system/tokens.json">tokens.json</a>
+        <a class="chip" href="design-system/tailwind.theme.css">Tailwind v4</a>
+        <a class="chip" href="design-system/tailwind.config.brand.js">Tailwind v3</a>
+      </div>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch" data-hex="#0E2148"><div class="swatch-bar" style="background:#0E2148"></div><div class="swatch-in"><div class="swatch-name">Deep Navy</div><div class="swatch-hex">#0E2148</div><div class="swatch-role">Primary anchor &amp; dark surface</div></div></div>
+      <div class="swatch" data-hex="#18A4E0"><div class="swatch-bar" style="background:#18A4E0"></div><div class="swatch-in"><div class="swatch-name">Cyan-Sky</div><div class="swatch-hex">#18A4E0</div><div class="swatch-role">Partner hook &amp; accents</div></div></div>
+      <div class="swatch" data-hex="#FF7A1C"><div class="swatch-bar" style="background:#FF7A1C"></div><div class="swatch-in"><div class="swatch-name">Warm Orange</div><div class="swatch-hex">#FF7A1C</div><div class="swatch-role">Spark-S &amp; primary CTA</div></div></div>
+      <div class="swatch" data-hex="#475569"><div class="swatch-bar" style="background:#475569"></div><div class="swatch-in"><div class="swatch-name">Cool Slate</div><div class="swatch-hex">#475569</div><div class="swatch-role">Secondary copy on light</div></div></div>
+      <div class="swatch" data-hex="#081226"><div class="swatch-bar" style="background:#081226"></div><div class="swatch-in"><div class="swatch-name">Dark Canvas</div><div class="swatch-hex">#081226</div><div class="swatch-role">Dark-mode page canvas</div></div></div>
+      <div class="swatch" data-hex="#38BDF8"><div class="swatch-bar" style="background:#38BDF8"></div><div class="swatch-in"><div class="swatch-name">Bright Cyan Text</div><div class="swatch-hex">#38BDF8</div><div class="swatch-role">WCAG AA text on dark</div></div></div>
+      <div class="swatch" data-hex="#0369A1"><div class="swatch-bar" style="background:#0369A1"></div><div class="swatch-in"><div class="swatch-name">Deep Cyan Text</div><div class="swatch-hex">#0369A1</div><div class="swatch-role">WCAG AA text on light</div></div></div>
+      <div class="swatch" data-hex="#C2410C"><div class="swatch-bar" style="background:#C2410C"></div><div class="swatch-in"><div class="swatch-name">Deep Orange Text</div><div class="swatch-hex">#C2410C</div><div class="swatch-role">WCAG AA accent on light</div></div></div>
+    </div>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card"><div class="preview"><img src="design-system/palette-light.png" alt=""></div><div class="card-body"><div class="card-title">Light Mode Palette &amp; Contrast Sheet</div><div class="links"><a class="chip" href="design-system/palette-light.png">PNG</a><a class="chip" href="design-system/patterns/idsl-pattern-orbit-light.svg">Orbit Pattern</a><a class="chip" href="design-system/patterns/idsl-pattern-spark-grid-light.svg">Spark Grid</a></div></div></div>
+      <div class="card"><div class="preview"><img src="design-system/palette-dark.png" alt=""></div><div class="card-body"><div class="card-title">Dark Mode Palette &amp; Contrast Sheet</div><div class="links"><a class="chip" href="design-system/palette-dark.png">PNG</a><a class="chip" href="design-system/patterns/idsl-pattern-orbit-dark.svg">Orbit Pattern</a><a class="chip" href="design-system/patterns/idsl-pattern-spark-grid-dark.svg">Spark Grid</a></div></div></div>
+    </div>
+  </section>
+
+  <!-- STATIONERY -->
+  <section id="stationery">
+    <div class="sec-head"><div><h2>3. Corporate Stationery &amp; Print Templates</h2><p>Print-ready PDFs + editable HTML templates for daily Bangladeshi software operations.</p></div></div>
+    <div class="grid">
+      <div class="card"><div class="preview on-dark"><img src="stationery/business-card-dark-preview.png" alt=""></div><div class="card-body"><div class="card-title">Business Cards (85×55 mm)</div><div class="links"><a class="chip" href="stationery/business-card-dark.pdf">Dark PDF</a><a class="chip" href="stationery/business-card-light.pdf">Light PDF</a><a class="chip" href="stationery/business-card-dark.html">Edit HTML</a></div></div></div>
+      <div class="card"><div class="preview on-light"><img src="stationery/official-stamp-navy-1024.png" alt=""></div><div class="card-body"><div class="card-title">Official Rubber Stamp / Seal</div><div class="links"><a class="chip" href="stationery/official-stamp-navy.svg">Navy SVG</a><a class="chip" href="stationery/official-stamp-black.svg">Black SVG</a><a class="chip" href="stationery/official-stamp-white.svg">White SVG</a></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title">Letterhead &amp; Office Writing Pad (A4)</div><div class="card-sub">Official correspondence + ruled client meeting pad with Dhaka footer.</div><div class="links"><a class="chip" href="stationery/letterhead-a4.pdf">Letterhead PDF</a><a class="chip" href="stationery/letterhead-a4.html">Edit HTML</a><a class="chip" href="stationery/office-pad-a4.pdf">Office Pad PDF</a></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title">Interactive Invoice (BDT ৳) &amp; Proposals</div><div class="card-sub">Editable HTML invoice with Light/Dark screen toggle + ink-safe A4 PDF print.</div><div class="links"><a class="chip" href="stationery/invoice-template.html">Interactive Invoice</a><a class="chip" href="stationery/invoice-template.pdf">Invoice PDF</a><a class="chip" href="stationery/proposal-cover-dark.pdf">Proposal Dark</a><a class="chip" href="stationery/proposal-cover-light.pdf">Proposal Light</a></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title">Employee ID Badges (CR80)</div><div class="card-sub">Front + back vertical staff badges in Light &amp; Dark editions.</div><div class="links"><a class="chip" href="stationery/id-card-badge-dark.pdf">Dark PDF</a><a class="chip" href="stationery/id-card-badge-light.pdf">Light PDF</a></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title">DL Corporate Envelopes (220×110 mm)</div><div class="card-sub">Standard white and Deep Navy executive envelopes.</div><div class="links"><a class="chip" href="stationery/envelope-dl-light.pdf">Light PDF</a><a class="chip" href="stationery/envelope-dl-dark.pdf">Dark PDF</a></div></div></div>
+    </div>
+  </section>
+
+  <!-- SIGNAGE -->
+  <section id="signage">
+    <div class="sec-head"><div><h2>4. Office Signage &amp; Event Banners (Dark + Light)</h2><p>Outdoor fascia boards, reception wall plaques, and 800×2000 mm roll-up standees.</p></div></div>
+    <div class="grid">
+      <div class="card"><div class="preview on-dark"><img src="signage/office-signboard-dark.png" alt=""></div><div class="card-body"><div class="card-title">Office Fascia Signboard (10:3)</div><div class="links"><a class="chip" href="signage/office-signboard-dark.pdf">Dark PDF</a><a class="chip" href="signage/office-signboard-light.pdf">Light PDF</a><a class="chip" href="signage/office-signboard-dark.png">Dark PNG</a><a class="chip" href="signage/office-signboard-light.png">Light PNG</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><img src="signage/reception-plaque-dark.png" alt=""></div><div class="card-body"><div class="card-title">Reception Wall Plaque (2:1)</div><div class="links"><a class="chip" href="signage/reception-plaque-dark.pdf">Dark PDF</a><a class="chip" href="signage/reception-plaque-light.pdf">Light PDF</a><a class="chip" href="signage/reception-plaque-light.png">Light PNG</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><img src="signage/rollup-banner-dark.png" alt=""></div><div class="card-body"><div class="card-title">Event Roll-Up Standee (800×2000)</div><div class="links"><a class="chip" href="signage/rollup-banner-dark.pdf">Dark PDF</a><a class="chip" href="signage/rollup-banner-light.pdf">Light PDF</a><a class="chip" href="signage/rollup-banner-light.png">Light PNG</a></div></div></div>
+    </div>
+  </section>
+
+  <!-- SOCIAL KIT -->
+  <section id="social">
+    <div class="sec-head"><div><h2>5. Complete Social Media &amp; Meeting Kit (Dark + Light)</h2><p>Banners, OG share cards, post/story/thumbnail templates, and Zoom/Meet backgrounds.</p></div></div>
+    <div class="grid">
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/youtube-banner-dark-2560x1440.png" data-light="social/youtube-banner-light-2560x1440.png" src="social/youtube-banner-dark-2560x1440.png" alt=""></div><div class="card-body"><div class="card-title">YouTube Channel Banner</div><div class="links"><a class="chip" href="social/youtube-banner-dark-2560x1440.png">Dark</a><a class="chip" href="social/youtube-banner-light-2560x1440.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/x-twitter-header-dark-1500x500.png" data-light="social/x-twitter-header-light-1500x500.png" src="social/x-twitter-header-dark-1500x500.png" alt=""></div><div class="card-body"><div class="card-title">X / Twitter Header</div><div class="links"><a class="chip" href="social/x-twitter-header-dark-1500x500.png">Dark</a><a class="chip" href="social/x-twitter-header-light-1500x500.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/github-org-banner-dark-1280x640.png" data-light="social/github-org-banner-light-1280x640.png" src="social/github-org-banner-dark-1280x640.png" alt=""></div><div class="card-body"><div class="card-title">GitHub Social Preview</div><div class="links"><a class="chip" href="social/github-org-banner-dark-1280x640.png">Dark</a><a class="chip" href="social/github-org-banner-light-1280x640.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/og-image-dark-1200x630.png" data-light="social/og-image-light-1200x630.png" src="social/og-image-dark-1200x630.png" alt=""></div><div class="card-body"><div class="card-title">Website OG Link Card</div><div class="links"><a class="chip" href="social/og-image-dark-1200x630.png">Dark</a><a class="chip" href="social/og-image-light-1200x630.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/post-announcement-dark-1080x1080.png" data-light="social/post-announcement-light-1080x1080.png" src="social/post-announcement-dark-1080x1080.png" alt=""></div><div class="card-body"><div class="card-title">Announcement Post (1:1)</div><div class="links"><a class="chip" href="social/post-announcement-dark-1080x1080.png">Dark</a><a class="chip" href="social/post-announcement-light-1080x1080.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/post-hiring-dark-1080x1080.png" data-light="social/post-hiring-light-1080x1080.png" src="social/post-hiring-dark-1080x1080.png" alt=""></div><div class="card-body"><div class="card-title">We’re Hiring Post (1:1)</div><div class="links"><a class="chip" href="social/post-hiring-dark-1080x1080.png">Dark</a><a class="chip" href="social/post-hiring-light-1080x1080.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/youtube-thumbnail-dark-1280x720.png" data-light="social/youtube-thumbnail-light-1280x720.png" src="social/youtube-thumbnail-dark-1280x720.png" alt=""></div><div class="card-body"><div class="card-title">YouTube Thumbnail (16:9)</div><div class="links"><a class="chip" href="social/youtube-thumbnail-dark-1280x720.png">Dark</a><a class="chip" href="social/youtube-thumbnail-light-1280x720.png">Light</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="social/meeting-bg-dark-1920x1080.png" data-light="social/meeting-bg-light-1920x1080.png" src="social/meeting-bg-dark-1920x1080.png" alt=""></div><div class="card-body"><div class="card-title">Zoom / Meet Background</div><div class="links"><a class="chip" href="social/meeting-bg-dark-1920x1080.png">Dark</a><a class="chip" href="social/meeting-bg-light-1920x1080.png">Light</a></div></div></div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion">
+    <div class="sec-head"><div><h2>6. Motion Identity &amp; Social Videos</h2><p>Upload-ready MP4s, looping GIF, and CSS-animated vector symbol.</p></div></div>
+    <div class="grid">
+      <div class="card"><div class="preview on-dark"><video src="motion/idsl-youtube-intro-16x9.mp4" muted loop autoplay playsinline></video></div><div class="card-body"><div class="card-title">YouTube Intro Sting (16:9)</div><div class="links"><a class="chip" href="motion/idsl-youtube-intro-16x9.mp4">MP4 · 6s</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><video src="motion/idsl-reels-shorts-9x16.mp4" muted loop autoplay playsinline></video></div><div class="card-body"><div class="card-title">Reels / Shorts Opener (9:16)</div><div class="links"><a class="chip" href="motion/idsl-reels-shorts-9x16.mp4">MP4 · 8s</a></div></div></div>
+      <div class="card"><div class="preview on-light"><video src="motion/idsl-social-square-1x1.mp4" muted loop autoplay playsinline></video></div><div class="card-body"><div class="card-title">Light → Dark Brand Flip (1:1)</div><div class="links"><a class="chip" href="motion/idsl-social-square-1x1.mp4">MP4 · 6s</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><video src="motion/idsl-linkedin-twitter-promo-16x9.mp4" muted loop autoplay playsinline></video></div><div class="card-body"><div class="card-title">LinkedIn / X Showcase (16:9)</div><div class="links"><a class="chip" href="motion/idsl-linkedin-twitter-promo-16x9.mp4">MP4 · 10s</a></div></div></div>
+      <div class="card"><div class="preview on-dark"><img src="motion/idsl-symbol-loop.gif" alt=""></div><div class="card-body"><div class="card-title">Seamless Symbol Loop</div><div class="links"><a class="chip" href="motion/idsl-symbol-loop-1x1.mp4">MP4 · 4s</a><a class="chip" href="motion/idsl-symbol-loop.gif">GIF</a><a class="chip" href="motion/idsl-symbol-motion.svg">Web SVG</a></div></div></div>
+    </div>
+  </section>
+
+  <!-- COMMS & DEV -->
+  <section id="comms">
+    <div class="sec-head"><div><h2>7. Pitch Decks, Emails &amp; GitHub Developer Pack</h2><p>Everything needed for client pitches, daily email, transactional apps, and open-source repos.</p></div></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><div class="card-title">Company Profile Pitch Deck (8 Slides)</div><div class="card-sub">Full 16:9 presentation in both Dark &amp; Light themes.</div><div class="links"><a class="chip" href="comms-and-dev/company-profile-deck-dark.pdf">Dark PDF</a><a class="chip" href="comms-and-dev/company-profile-deck-light.pdf">Light PDF</a><a class="chip" href="comms-and-dev/company-profile-deck-dark.html">Dark HTML</a><a class="chip" href="comms-and-dev/company-profile-deck-light.html">Light HTML</a></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title">HTML Email Signatures</div><div class="card-sub">Copy-paste inline-styled signatures for Gmail, Outlook &amp; Apple Mail.</div><div class="links"><a class="chip" href="comms-and-dev/email-signature-light.html">Light Signature</a><a class="chip" href="comms-and-dev/email-signature-dark.html">Dark Signature</a></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title">Dual-Mode Transactional Email</div><div class="card-sub">Responsive HTML email with automatic Dark &amp; Light mode adaptation.</div><div class="links"><a class="chip" href="comms-and-dev/email-transactional-template.html">Open Template</a></div></div></div>
+      <div class="card"><div class="preview"><img class="mode-img" data-dark="comms-and-dev/github-readme-header-dark.svg" data-light="comms-and-dev/github-readme-header-light.svg" src="comms-and-dev/github-readme-header-dark.svg" alt=""></div><div class="card-body"><div class="card-title">GitHub Adaptive README Headers</div><div class="links"><a class="chip" href="comms-and-dev/github-readme-header-dark.svg">Dark SVG</a><a class="chip" href="comms-and-dev/github-readme-header-light.svg">Light SVG</a><a class="chip" href="comms-and-dev/github-profile-readme-snippet.md">Markdown</a></div></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+<script>
+const root = document.documentElement;
+const btn = document.getElementById('themeBtn');
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  btn.textContent = theme === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+  document.querySelectorAll('.mode-img').forEach(img => {
+    img.src = img.getAttribute(theme === 'dark' ? 'data-dark' : 'data-light');
+  });
+}
+btn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+applyTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+const toast = document.getElementById('toast');
+let tTimer;
+document.querySelectorAll('.swatch').forEach(el => {
+  el.addEventListener('click', () => {
+    const hx = el.getAttribute('data-hex');
+    navigator.clipboard?.writeText(hx);
+    toast.textContent = `Copied ${hx}`;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+});
+</script>
+</body>
+</html>

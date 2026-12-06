@@ -1,0 +1,28 @@
+/* Tailwind CSS v4 Brand Theme — Isaac Digital Solution Lab (IDSL)
+   Import alongside @import "tailwindcss"; and ./tokens.css */
+
+@theme {
+  --color-idsl-navy: #0E2148;
+  --color-idsl-navy-deep: #081226;
+  --color-idsl-navy-elevated: #152D5E;
+  --color-idsl-cyan: #18A4E0;
+  --color-idsl-cyan-bright: #38BDF8;
+  --color-idsl-cyan-deep: #0369A1;
+  --color-idsl-orange: #FF7A1C;
+  --color-idsl-orange-bright: #FF8F3F;
+  --color-idsl-orange-deep: #C2410C;
+  --color-idsl-slate: #475569;
+
+  /* Semantic theme-aware colors (switch automatically with Light / Dark mode) */
+  --color-surface: var(--idsl-bg);
+  --color-surface-subtle: var(--idsl-bg-subtle);
+  --color-surface-elevated: var(--idsl-bg-elevated);
+  --color-line: var(--idsl-border);
+  --color-ink: var(--idsl-text);
+  --color-ink-secondary: var(--idsl-text-secondary);
+  --color-ink-muted: var(--idsl-text-muted);
+
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-bangla: 'Hind Siliguri', 'Noto Sans Bengali', 'Manrope', sans-serif;
+}

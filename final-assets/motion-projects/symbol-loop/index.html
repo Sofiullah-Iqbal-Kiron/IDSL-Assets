@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0e2148;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, #163268 0%, #0e2148 68%, #091632 100%);
+      }
+      .center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .halo {
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        border-radius: 50%;
+        border: 5px solid #38bdf8;
+        pointer-events: none;
+      }
+      .halo-orange {
+        border-color: #ff7a1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="4"
+      data-width="1080"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div class="bg" data-layout-ignore></div>
+
+      <div id="loop-clip" class="clip center" data-start="0" data-duration="4" data-track-index="0">
+        <div id="halo-c" class="halo" data-layout-ignore></div>
+        <div id="halo-o" class="halo halo-orange" data-layout-ignore></div>
+        <svg viewBox="0 0 256 256" width="580" height="580">
+          <g id="hooks-scale">
+            <g id="hooks-orbit">
+              <path fill="#FFFFFF" d="M21.01 137.36A107.4 107.4 0 0 1 168.23 28.42A47.4 47.4 0 0 1 184.57 105.3A14.4 14.4 0 0 1 163.86 85.29A18.6 18.6 0 0 0 157.44 55.12A78.6 78.6 0 0 0 49.7 134.85A14.4 14.4 0 0 1 21.01 137.36Z" />
+              <path fill="#18A4E0" d="M234.99 118.64A107.4 107.4 0 0 1 87.77 227.58A47.4 47.4 0 0 1 71.43 150.7A14.4 14.4 0 0 1 92.14 170.71A18.6 18.6 0 0 0 98.56 200.88A78.6 78.6 0 0 0 206.3 121.15A14.4 14.4 0 0 1 234.99 118.64Z" />
+            </g>
+          </g>
+          <g id="spark-core">
+            <path fill="#FF7A1C" d="M132.95 100.75L140.08 107.88A2.5 2.5 0 0 1 138.96 112.06L119.91 117.17A4.6 4.6 0 0 0 116.5 121.61L116.5 121.92A4.6 4.6 0 0 0 122.29 126.36L149.51 119.07A2.5 2.5 0 0 1 151.92 119.72L155.25 123.05A7 7 0 0 1 155.25 132.95L132.95 155.25A7 7 0 0 1 123.05 155.25L115.92 148.12A2.5 2.5 0 0 1 117.04 143.94L136.09 138.83A4.6 4.6 0 0 0 139.5 134.39L139.5 134.08A4.6 4.6 0 0 0 133.71 129.64L106.49 136.93A2.5 2.5 0 0 1 104.08 136.28L100.75 132.95A7 7 0 0 1 100.75 123.05L123.05 100.75A7 7 0 0 1 132.95 100.75Z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Exact seamless 4.0s loop: 0 -> 180 -> 360 deg (t=0 === t=4)
+      tl.fromTo(
+        "#hooks-orbit",
+        { rotation: 0, svgOrigin: "128 128" },
+        { rotation: 180, duration: 1.7, ease: "power3.inOut", svgOrigin: "128 128" },
+        0.15
+      );
+      tl.to(
+        "#hooks-orbit",
+        { rotation: 360, duration: 1.7, ease: "power3.inOut", svgOrigin: "128 128" },
+        2.15
+      );
+
+      // Subtle breathing scale on outer group (no overlapping tweens on #hooks-orbit)
+      tl.fromTo("#hooks-scale", { scale: 1, svgOrigin: "128 128" }, { scale: 1.06, duration: 0.85, ease: "power2.out", svgOrigin: "128 128" }, 0.15);
+      tl.to("#hooks-scale", { scale: 1, duration: 0.85, ease: "power2.in", svgOrigin: "128 128" }, 1.0);
+      tl.to("#hooks-scale", { scale: 1.06, duration: 0.85, ease: "power2.out", svgOrigin: "128 128" }, 2.15);
+      tl.to("#hooks-scale", { scale: 1, duration: 0.85, ease: "power2.in", svgOrigin: "128 128" }, 3.0);
+
+      // Central Slanted Spark-S stays upright and pulses cleanly on both half-cycles
+      tl.fromTo(
+        "#spark-core",
+        { scale: 1, svgOrigin: "128 128" },
+        { scale: 1.12, duration: 0.55, ease: "power2.out", svgOrigin: "128 128" },
+        0.55
+      );
+      tl.to("#spark-core", { scale: 1, duration: 0.65, ease: "power2.inOut", svgOrigin: "128 128" }, 1.1);
+      tl.to("#spark-core", { scale: 1.12, duration: 0.55, ease: "power2.out", svgOrigin: "128 128" }, 2.55);
+      tl.to("#spark-core", { scale: 1, duration: 0.65, ease: "power2.inOut", svgOrigin: "128 128" }, 3.1);
+
+      // Expanding halos (fully invisible at t=0 and t=4)
+      tl.fromTo("#halo-c", { opacity: 0, scale: 0.85 }, { opacity: 0.45, scale: 1.1, duration: 0.25, ease: "power2.out" }, 0.75);
+      tl.to("#halo-c", { opacity: 0, scale: 1.55, duration: 0.8, ease: "expo.out" }, 1.0);
+
+      tl.fromTo("#halo-o", { opacity: 0, scale: 0.85 }, { opacity: 0.45, scale: 1.1, duration: 0.25, ease: "power2.out" }, 2.75);
+      tl.to("#halo-o", { opacity: 0, scale: 1.55, duration: 0.8, ease: "expo.out" }, 3.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

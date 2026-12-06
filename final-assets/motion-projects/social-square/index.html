@@ -1,0 +1,244 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandShort","type":"string","label":"Short Name","default":"IDSL"},
+    {"id":"brandFull","type":"string","label":"Full Name","default":"Isaac Digital Solution Lab"},
+    {"id":"tagline","type":"string","label":"Tagline","default":"let\u2019s fix your issues together"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/fonts/Manrope-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      :root {
+        --light: #f8fafc;
+        --navy: #0e2148;
+        --cyan: #18a4e0;
+        --cyan-hi: #38bdf8;
+        --orange: #ff7a1c;
+        --slate: #475569;
+        --white: #ffffff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--light);
+        font-family: "Manrope", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .light-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 100%);
+      }
+      .flood-circle {
+        position: absolute;
+        left: 500px;
+        top: 340px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--navy);
+        pointer-events: none;
+      }
+      .center-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .sq-sym {
+        width: 320px;
+        height: 320px;
+        margin-top: -40px;
+      }
+      .sq-idsl {
+        margin-top: 26px;
+        font-size: 124px;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+      }
+      .sq-full {
+        margin-top: 14px;
+        font-size: 40px;
+        font-weight: 600;
+      }
+      .sq-tag {
+        margin-top: 22px;
+        font-size: 32px;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+      }
+      .ink-navy { color: var(--navy); }
+      .ink-slate { color: var(--slate); }
+      .ink-white { color: var(--white); }
+      .ink-muted { color: #dbeafe; }
+      .ink-cyan { color: var(--cyan-hi); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div class="light-bg" data-layout-ignore></div>
+
+      <!-- Light beat -->
+      <div id="light-clip" class="clip center-layer" data-start="0" data-duration="2.9" data-track-index="0" style="z-index:2;">
+        <div id="light-card" style="display:flex;flex-direction:column;align-items:center;">
+          <div class="sq-sym">
+            <svg viewBox="0 0 256 256" width="320" height="320">
+              <g id="l-hook-a">
+                <path fill="#0E2148" d="M20.41 137.41A108 108 0 0 1 168.46 27.86A48 48 0 0 1 185 105.71A15 15 0 0 1 163.42 84.87A18 18 0 0 0 157.22 55.68A78 78 0 0 0 50.3 134.8A15 15 0 0 1 20.41 137.41Z" />
+              </g>
+              <g id="l-hook-b">
+                <path fill="#18A4E0" d="M235.59 118.59A108 108 0 0 1 87.54 228.14A48 48 0 0 1 71 150.29A15 15 0 0 1 92.58 171.13A18 18 0 0 0 98.78 200.32A78 78 0 0 0 205.7 121.2A15 15 0 0 1 235.59 118.59Z" />
+              </g>
+              <g id="l-spark-s">
+                <path fill="#FF7A1C" d="M132.95 99.95L140.71 107.71A2.5 2.5 0 0 1 139.59 111.89L119.91 117.17A4.6 4.6 0 0 0 116.5 121.61L116.5 121.92A4.6 4.6 0 0 0 122.29 126.36L150.14 118.9A2.5 2.5 0 0 1 152.55 119.55L156.05 123.05A7 7 0 0 1 156.05 132.95L132.95 156.05A7 7 0 0 1 123.05 156.05L115.29 148.29A2.5 2.5 0 0 1 116.41 144.11L136.09 138.83A4.6 4.6 0 0 0 139.5 134.39L139.5 134.08A4.6 4.6 0 0 0 133.71 129.64L105.86 137.1A2.5 2.5 0 0 1 103.45 136.45L99.95 132.95A7 7 0 0 1 99.95 123.05L123.05 99.95A7 7 0 0 1 132.95 99.95Z" />
+              </g>
+            </svg>
+          </div>
+          <div id="l-idsl" class="sq-idsl ink-navy" data-var-text="brandShort">IDSL</div>
+          <div id="l-full" class="sq-full ink-slate" data-var-text="brandFull">Isaac Digital Solution Lab</div>
+          <div class="sq-tag ink-slate" style="opacity:0;" data-layout-ignore>spacer</div>
+        </div>
+      </div>
+
+      <!-- Navy colour flood expanding from the spark -->
+      <div id="flood-clip" class="clip" data-start="2.55" data-duration="3.45" data-track-index="1" style="position:absolute;inset:0;z-index:3;pointer-events:none;" data-layout-ignore data-layout-allow-overflow>
+        <div id="flood-circle" class="flood-circle"></div>
+      </div>
+
+      <!-- Dark Navy beat -->
+      <div id="dark-clip" class="clip center-layer" data-start="3.02" data-duration="2.95" data-track-index="2" style="z-index:4;">
+        <div id="dark-card" style="display:flex;flex-direction:column;align-items:center;">
+          <div class="sq-sym">
+            <svg viewBox="0 0 256 256" width="320" height="320">
+              <g id="d-hook-a">
+                <path fill="#FFFFFF" d="M21.01 137.36A107.4 107.4 0 0 1 168.23 28.42A47.4 47.4 0 0 1 184.57 105.3A14.4 14.4 0 0 1 163.86 85.29A18.6 18.6 0 0 0 157.44 55.12A78.6 78.6 0 0 0 49.7 134.85A14.4 14.4 0 0 1 21.01 137.36Z" />
+              </g>
+              <g id="d-hook-b">
+                <path fill="#18A4E0" d="M234.99 118.64A107.4 107.4 0 0 1 87.77 227.58A47.4 47.4 0 0 1 71.43 150.7A14.4 14.4 0 0 1 92.14 170.71A18.6 18.6 0 0 0 98.56 200.88A78.6 78.6 0 0 0 206.3 121.15A14.4 14.4 0 0 1 234.99 118.64Z" />
+              </g>
+              <g id="d-spark-s">
+                <path fill="#FF7A1C" d="M132.95 100.75L140.08 107.88A2.5 2.5 0 0 1 138.96 112.06L119.91 117.17A4.6 4.6 0 0 0 116.5 121.61L116.5 121.92A4.6 4.6 0 0 0 122.29 126.36L149.51 119.07A2.5 2.5 0 0 1 151.92 119.72L155.25 123.05A7 7 0 0 1 155.25 132.95L132.95 155.25A7 7 0 0 1 123.05 155.25L115.92 148.12A2.5 2.5 0 0 1 117.04 143.94L136.09 138.83A4.6 4.6 0 0 0 139.5 134.39L139.5 134.08A4.6 4.6 0 0 0 133.71 129.64L106.49 136.93A2.5 2.5 0 0 1 104.08 136.28L100.75 132.95A7 7 0 0 1 100.75 123.05L123.05 100.75A7 7 0 0 1 132.95 100.75Z" />
+              </g>
+            </svg>
+          </div>
+          <div id="d-idsl" class="sq-idsl ink-white" data-var-text="brandShort">IDSL</div>
+          <div id="d-full" class="sq-full ink-muted" data-var-text="brandFull">Isaac Digital Solution Lab</div>
+          <div id="d-tag" class="sq-tag ink-cyan" data-var-text="tagline">let’s fix your issues together</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Light mode immediate motion from frame 0
+      tl.fromTo(
+        "#l-spark-s",
+        { scale: 0.72, rotation: -30, svgOrigin: "128 128" },
+        { scale: 1, rotation: 0, svgOrigin: "128 128", duration: 0.55, ease: "expo.out" },
+        0
+      );
+      tl.fromTo(
+        "#l-hook-a",
+        { scale: 1.24, rotation: -95, opacity: 0.2, svgOrigin: "128 128" },
+        { scale: 1, rotation: 0, opacity: 1, svgOrigin: "128 128", duration: 0.78, ease: "power4.out" },
+        0.04
+      );
+      tl.fromTo(
+        "#l-hook-b",
+        { scale: 1.24, rotation: -95, opacity: 0.2, svgOrigin: "128 128" },
+        { scale: 1, rotation: 0, opacity: 1, svgOrigin: "128 128", duration: 0.78, ease: "power4.out" },
+        0.12
+      );
+      tl.fromTo(
+        "#l-idsl",
+        { opacity: 0, y: 20, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.36, ease: "power4.out" },
+        0.65
+      );
+      tl.fromTo(
+        "#l-full",
+        { opacity: 0, y: 14, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" },
+        0.85
+      );
+
+      // Colour flood radiating from the center spark
+      tl.fromTo(
+        "#flood-circle",
+        { scale: 0.01 },
+        { scale: 26, duration: 0.45, ease: "power2.inOut" },
+        2.56
+      );
+
+      // Dark navy card locks in cleanly on top of the solid navy flood
+      tl.fromTo(
+        "#dark-card",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.2, ease: "power2.out" },
+        3.04
+      );
+      tl.fromTo(
+        "#d-hook-a",
+        { rotation: -24, svgOrigin: "128 128" },
+        { rotation: 0, svgOrigin: "128 128", duration: 0.52, ease: "expo.out" },
+        3.04
+      );
+      tl.fromTo(
+        "#d-hook-b",
+        { rotation: -24, svgOrigin: "128 128" },
+        { rotation: 0, svgOrigin: "128 128", duration: 0.52, ease: "expo.out" },
+        3.04
+      );
+      tl.fromTo(
+        "#d-spark-s",
+        { scale: 0.85, svgOrigin: "128 128" },
+        { scale: 1, svgOrigin: "128 128", duration: 0.44, ease: "back.out(1.6)" },
+        3.06
+      );
+      tl.fromTo(
+        "#d-tag",
+        { opacity: 0, y: 14, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" },
+        3.28
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
