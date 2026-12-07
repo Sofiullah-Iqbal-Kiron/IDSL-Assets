@@ -290,7 +290,7 @@ body {{ width: 1080px; height: 1080px; overflow: hidden; font-family: 'Manrope',
 .roles {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; }}
 .role {{ background: {t['panel']}; border: 2px solid {t['border']}; border-radius: 18px; padding: 24px 26px; font-size: 24px; font-weight: 800; }}
 .role small {{ display: block; font-size: 17px; font-weight: 600; color: {t['sub']}; margin-top: 6px; }}
-.foot {{ display: flex; justify-content: space-between; align-items: center; font-size: 23px; font-weight: 700; color: {t['cyan_t']}; }}
+.foot {{ display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 700; color: {t['cyan_t']}; }}
 </style></head><body>
   <div class="top"><img src="{t['logo_h']}" alt="IDSL"><div class="open">We’re Hiring</div></div>
   <div class="mid">

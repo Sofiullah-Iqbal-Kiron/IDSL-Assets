@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 FINAL_ASSETS = ROOT / "final-assets"
 BRAND_KIT = FINAL_ASSETS / "outputs"
+PRIVATE_OUTPUTS = FINAL_ASSETS / "private-outputs"
 CONFIG_PATH = Path(__file__).resolve().parent / "brand-config.json"
+PRIVATE_CONFIG_PATH = Path(__file__).resolve().parent / "brand-config.private.json"
 LOGO_OUTPUTS = BRAND_KIT
 LOGO_DIGITAL = LOGO_OUTPUTS / "digital"
 LOGO_WEB = LOGO_OUTPUTS / "web"
@@ -39,9 +41,28 @@ def find_chrome() -> str:
     )
 
 
-def load_config() -> dict:
+def _deep_merge(base: dict, override: dict) -> dict:
+    merged = dict(base)
+    for k, v in override.items():
+        if isinstance(v, dict) and isinstance(merged.get(k), dict):
+            merged[k] = _deep_merge(merged[k], v)
+        else:
+            merged[k] = v
+    return merged
+
+
+def load_config(include_private: bool = False) -> dict:
     with open(CONFIG_PATH, encoding="utf-8") as f:
-        return json.load(f)
+        cfg = json.load(f)
+    if include_private:
+        if not PRIVATE_CONFIG_PATH.exists():
+            raise FileNotFoundError(
+                f"Private config not found at {PRIVATE_CONFIG_PATH}. "
+                "Copy brand-config.private.example.json to brand-config.private.json first."
+            )
+        with open(PRIVATE_CONFIG_PATH, encoding="utf-8") as pf:
+            cfg = _deep_merge(cfg, json.load(pf))
+    return cfg
 
 
 def load_svg_raw(name: str, folder: Path = LOGO_DIGITAL) -> str:

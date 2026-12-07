@@ -90,11 +90,19 @@ All stationery, signage, pitch decks, social templates, and the Brand Book pull 
 
 1. Update domain, phone number, email, or team member details in `brand-config.json`.
 2. Ensure Python 3 (`pip install -r requirements.txt`) and Chrome/Chromium (or `CHROME_BIN=/path/to/chrome`) are installed.
-3. Rebuild all dual-mode deliverables:
+3. Rebuild public (GitHub-safe) deliverables:
 
 ```bash
 python3 final-assets/src/brand_kit/build_brand_kit.py
 ```
+
+4. *(Local-only billing files with TIN, bank, and MFS details):* Copy [`brand-config.private.example.json`](./final-assets/src/brand_kit/brand-config.private.example.json) to `final-assets/src/brand_kit/brand-config.private.json` (gitignored) and run:
+
+```bash
+python3 final-assets/src/brand_kit/build_brand_kit.py --private
+```
+
+Private invoices and letterheads are exported to `final-assets/private-outputs/stationery/` (strictly gitignored).
 
 ### Editing Motion Videos
 Source compositions live in [`final-assets/motion-projects/`](./final-assets/motion-projects/) (`yt-intro`, `reels-shorts`, `social-square`, `linkedin-promo`, `symbol-loop`). Preview or re-render any project with [HyperFrames](https://hyperframes.studio/):

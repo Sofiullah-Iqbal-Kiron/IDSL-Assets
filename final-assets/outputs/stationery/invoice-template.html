@@ -41,48 +41,48 @@ body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--i
 }
 .toolbar button.sec { background: rgba(255,255,255,0.14); }
 .page {
-  width: 210mm; min-height: 297mm; margin: 0 auto; position: relative;
-  padding: 16mm 18mm 16mm 18mm; display: flex; flex-direction: column; justify-content: space-between;
+  width: 210mm; height: 297mm; margin: 0 auto; position: relative; overflow: hidden;
+  padding: 13mm 16mm 12mm 16mm; display: flex; flex-direction: column; justify-content: space-between;
   background: var(--bg);
 }
 .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: linear-gradient(90deg, #0E2148 0%, #18A4E0 70%, #FF7A1C 100%); }
 .logo-dark { display: none; }
 [data-theme="dark"] .logo-dark { display: inline-block; }
 [data-theme="dark"] .logo-light { display: none; }
-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 8mm; border-bottom: 0.4mm solid var(--border); }
-header img { height: 15mm; }
+header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 6mm; border-bottom: 0.4mm solid var(--border); }
+header img { height: 14mm; }
 .inv-title { text-align: right; }
-.inv-title h1 { font-size: 24pt; font-weight: 800; letter-spacing: -0.02em; }
+.inv-title h1 { font-size: 23pt; font-weight: 800; letter-spacing: -0.02em; }
 .inv-badge {
-  display: inline-block; margin-top: 2mm; padding: 1.5mm 4mm; border-radius: 999px;
+  display: inline-block; margin-top: 1.5mm; padding: 1.3mm 4mm; border-radius: 999px;
   background: #FF7A1C; color: #0E2148; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.06em;
 }
-.meta-grid { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 6mm; margin: 8mm 0; }
-.box { background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4.5mm; font-size: 8.8pt; line-height: 1.55; }
-.box h3 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2mm; }
+.meta-grid { display: grid; grid-template-columns: 1.42fr 0.92fr 0.84fr; gap: 5mm; margin: 6mm 0; }
+.box { background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4mm; font-size: 8pt; line-height: 1.5; }
+.box h3 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 1.5mm; }
 .box strong { font-weight: 800; color: var(--ink); }
 .box p { color: var(--sub); }
-table { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 9pt; }
+table { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 8.8pt; }
 thead th {
-  background: #0E2148; color: #FFFFFF; text-align: left; padding: 3.5mm 3.5mm;
-  font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em;
+  background: #0E2148; color: #FFFFFF; text-align: left; padding: 3.2mm 3.5mm;
+  font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.08em;
 }
 thead th.num, tbody td.num { text-align: right; }
-tbody td { padding: 4mm 3.5mm; border-bottom: 0.3mm solid var(--border); vertical-align: top; }
-tbody td .desc { font-size: 8pt; color: var(--sub); margin-top: 1mm; }
-.summary-row { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10mm; margin-top: 8mm; align-items: start; }
-.pay-box { background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4.5mm; font-size: 8.5pt; line-height: 1.6; color: var(--sub); }
-.pay-box h4 { color: var(--ink); font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2mm; }
-.totals { font-size: 9.5pt; }
-.totals .row { display: flex; justify-content: space-between; padding: 2.2mm 0; border-bottom: 0.25mm solid var(--border); color: var(--sub); }
+tbody td { padding: 3.4mm 3.5mm; border-bottom: 0.3mm solid var(--border); vertical-align: top; }
+tbody td .desc { font-size: 7.8pt; color: var(--sub); margin-top: 0.8mm; }
+.summary-row { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8mm; margin-top: 6mm; align-items: start; }
+.pay-box { background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4mm; font-size: 8.1pt; line-height: 1.55; color: var(--sub); }
+.pay-box h4 { color: var(--ink); font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5mm; }
+.totals { font-size: 9.2pt; }
+.totals .row { display: flex; justify-content: space-between; padding: 2mm 0; border-bottom: 0.25mm solid var(--border); color: var(--sub); }
 .totals .row.grand {
-  border-bottom: 0; border-top: 0.6mm solid #0E2148; margin-top: 2mm; padding-top: 3.5mm;
-  font-size: 13pt; font-weight: 800; color: var(--ink);
+  border-bottom: 0; border-top: 0.6mm solid #0E2148; margin-top: 2mm; padding-top: 3mm;
+  font-size: 12.5pt; font-weight: 800; color: var(--ink);
 }
 .totals .row.grand span:last-child { color: #FF7A1C; }
-.sign-area { display: flex; justify-content: space-between; margin-top: 14mm; font-size: 8.5pt; color: var(--sub); }
-.sig-col { width: 56mm; text-align: center; border-top: 0.35mm solid var(--border); padding-top: 2mm; }
-footer { margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--border); display: flex; justify-content: space-between; font-size: 8pt; color: var(--sub); }
+.sign-area { display: flex; justify-content: space-between; margin-top: 12mm; font-size: 8.2pt; color: var(--sub); }
+.sig-col { width: 62mm; text-align: center; border-top: 0.35mm solid var(--border); padding-top: 2mm; }
+footer { margin-top: 5mm; padding-top: 3.5mm; border-top: 0.3mm solid var(--border); display: flex; justify-content: space-between; font-size: 8pt; color: var(--sub); }
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ footer { margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--border
         <div class="box">
           <h3>From</h3>
           <strong>Isaac Digital Solution Lab</strong>
-          <p>Tekerhati, Kamrangirchar, Dhaka 1211, Bangladesh<br>hello@idsl.com.bd<br>+880 1XXX-XXXXXX</p>
+          <p>MD. Kazi Iqbal Hossen (Founder & Janitor)<br>Tekerhati, Kamrangirchar, Dhaka 1211, Bangladesh<br>+880 1521-359243 (WhatsApp Business)<br>mdkaziiqbalhossen.official@gmail.com</p>
         </div>
         <div class="box">
           <h3>Bill To</h3>
@@ -144,9 +144,7 @@ footer { margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--border
       <div class="summary-row">
         <div class="pay-box">
           <h4>Payment Instructions</h4>
-          <strong>Bank Transfer:</strong> Isaac Digital Solution Lab · A/C: XXXX-XXXX-XXXX (Dhaka)<br>
-          <strong>MFS (bKash / Nagad Merchant):</strong> +880 1XXX-XXXXXX<br>
-          <strong>Terms:</strong> Please reference invoice number <strong>INV-2026-0042</strong> on transfer.
+          <strong>Bank Transfer:</strong> Commercial bank account &amp; routing details provided upon invoice confirmation.<br><strong>MFS (bKash / Nagad / Rocket):</strong> Payment number shared directly on client confirmation.<br><strong>Note:</strong> Please reference invoice <strong>INV-2026-0042</strong> on transfer.
         </div>
         <div class="totals">
           <div class="row"><span>Subtotal</span><span>৳ 135,000</span></div>
@@ -157,7 +155,7 @@ footer { margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--border
       </div>
       <div class="sign-area">
         <div class="sig-col">Client Acceptance</div>
-        <div class="sig-col">Authorised Signature · IDSL</div>
+        <div class="sig-col">MD. Kazi Iqbal Hossen · Founder & Janitor, IDSL</div>
       </div>
     </div>
     <footer>

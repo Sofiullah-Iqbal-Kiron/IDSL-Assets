@@ -18,3 +18,7 @@ node_modules/
 
 # Empty scratch render folder
 final-assets/renders/
+
+# Private company overrides & local-only billing deliverables (TIN, bank, MFS)
+final-assets/src/brand_kit/brand-config.private.json
+final-assets/private-outputs/

@@ -15,7 +15,7 @@ Drop this adaptive `<picture>` block at the top of your `README.md` — GitHub a
 
 <p align="center">
   <a href="https://idsl.com.bd"><img src="https://img.shields.io/badge/Website-idsl.com.bd-0E2148?style=for-the-badge" alt="Website"></a>
-  <a href="mailto:hello@idsl.com.bd"><img src="https://img.shields.io/badge/Email-hello%40idsl.com.bd-18A4E0?style=for-the-badge" alt="Email"></a>
+  <a href="mailto:mdkaziiqbalhossen.official@gmail.com"><img src="https://img.shields.io/badge/Email-mdkaziiqbalhossen.official%40gmail.com-18A4E0?style=for-the-badge" alt="Email"></a>
   <a href="https://idsl.com.bd"><img src="https://img.shields.io/badge/Dhaka-Bangladesh-FF7A1C?style=for-the-badge" alt="Dhaka, Bangladesh"></a>
 </p>
 ```

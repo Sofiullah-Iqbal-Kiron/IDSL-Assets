@@ -10,10 +10,12 @@ Generates all dual-mode (Light + Dark) deliverables inside final-assets/outputs/
   - index.html      (Interactive Light/Dark Brand Portal)
 
 Usage:
-  .venv/bin/python final-assets/src/brand_kit/build_brand_kit.py
+  .venv/bin/python final-assets/src/brand_kit/build_brand_kit.py            # Public GitHub-safe outputs
+  .venv/bin/python final-assets/src/brand_kit/build_brand_kit.py --private  # Private local-only stationery (TIN/bank/MFS)
 """
 from __future__ import annotations
 
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -29,10 +31,24 @@ from gen_brand_book_and_portal import build_brand_book_and_portal
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build IDSL Brand Kit deliverables.")
+    parser.add_argument(
+        "--private",
+        action="store_true",
+        help="Build local-only stationery with TIN/bank/MFS from brand-config.private.json into final-assets/private-outputs/.",
+    )
+    args = parser.parse_args()
+
     t0 = time.time()
+    if args.private:
+        files = build_stationery(private=True)
+        print(f"✓ Private Corporate Stationery (TIN/Bank/MFS): {len(files)} files ({time.time() - t0:.1f}s)")
+        print("Output: final-assets/private-outputs/stationery/ (gitignored)")
+        return
+
     steps = [
         ("Design System (Light + Dark)", build_design_system),
-        ("Corporate Stationery (Light + Dark)", build_stationery),
+        ("Corporate Stationery (Light + Dark · Public)", lambda: build_stationery(private=False)),
         ("Physical Signage (Light + Dark)", build_signage),
         ("Social & Meeting Kit (Light + Dark)", build_social_kit),
         ("Comms, Pitch Decks & GitHub Pack (Light + Dark)", build_comms_dev),
@@ -44,7 +60,7 @@ def main() -> None:
         files = fn()
         total += len(files)
         print(f"✓ {name}: {len(files)} files ({time.time() - st:.1f}s)")
-    print(f"\nDone! Generated {total} brand-kit deliverables in {time.time() - t0:.1f}s.")
+    print(f"\nDone! Generated {total} public brand-kit deliverables in {time.time() - t0:.1f}s.")
 
 
 if __name__ == "__main__":

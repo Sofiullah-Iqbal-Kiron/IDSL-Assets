@@ -7,14 +7,18 @@
     "summary": "Dhaka-based software engineering & IT service partner building websites, custom software, and automation with hands-on collaborative support.",
     "location": "Tekerhati, Kamrangirchar, Dhaka 1211, Bangladesh",
     "cityCountry": "Dhaka, Bangladesh",
-    "founded": "2026"
+    "founded": "2026",
+    "tin": ""
   },
   "contact": {
     "website": "https://idsl.com.bd",
     "websiteDisplay": "idsl.com.bd",
-    "email": "hello@idsl.com.bd",
-    "supportEmail": "support@idsl.com.bd",
-    "phone": "+880 1XXX-XXXXXX",
+    "email": "mdkaziiqbalhossen.official@gmail.com",
+    "supportEmail": "mdkaziiqbalhossen.official@gmail.com",
+    "phone": "+880 1521-359243",
+    "phoneLocal": "01521359243",
+    "phoneWhatsApp": "+880 1521-359243 (WhatsApp Business)",
+    "whatsappUrl": "https://wa.me/8801521359243",
     "socials": {
       "linkedin": "linkedin.com/company/idsl-bd",
       "github": "github.com/idsl-bd",
@@ -25,13 +29,26 @@
     }
   },
   "samplePerson": {
-    "name": "Isaac Rahman",
-    "role": "Founder & Principal Engineer",
-    "email": "isaac@idsl.com.bd",
-    "phone": "+880 1XXX-XXXXXX",
+    "name": "MD. Kazi Iqbal Hossen",
+    "role": "Founder & Janitor",
+    "email": "mdkaziiqbalhossen.official@gmail.com",
+    "phone": "+880 1521-359243",
     "employeeId": "IDSL-001",
-    "department": "Engineering & Architecture",
+    "department": "Executive & Engineering",
     "bloodGroup": "O+"
+  },
+  "payment": {
+    "redacted": true,
+    "mfsProviders": "bKash / Nagad / Rocket",
+    "mfsNumber": "Provided on official invoice",
+    "bank": {
+      "bankName": "Provided on official invoice",
+      "accountName": "Isaac Digital Solution Lab",
+      "accountNumber": "Provided on official invoice",
+      "branchDistrict": "Dhaka",
+      "branchName": "Dhaka",
+      "routingNumber": "Provided on official invoice"
+    }
   },
   "services": [
     {

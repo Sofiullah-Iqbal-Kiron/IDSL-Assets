@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.parse import quote
 
 from common import (
     BRAND_KIT,
@@ -60,8 +61,8 @@ def build_comms_dev() -> list[Path]:
       <div style="font-size:12.5px;font-weight:700;color:{orange};margin-top:2px;">{p['role']}</div>
       <div style="font-size:12.5px;font-weight:700;color:{ink};margin-top:5px;">{b['shortName']} · <span style="font-weight:500;color:{sub};">{b['fullName']}</span></div>
       <div style="font-size:11.5px;color:{sub};margin-top:7px;line-height:1.55;">
-        <a href="mailto:{p['email']}" style="color:{cyan};text-decoration:none;font-weight:600;">{p['email']}</a>
-        &nbsp;·&nbsp; {p['phone']}<br>
+        <a href="mailto:{p['email']}" style="color:{cyan};text-decoration:none;font-weight:600;">{p['email']}</a><br>
+        <a href="{c['whatsappUrl']}" style="color:{cyan};text-decoration:none;font-weight:600;">{c['phoneWhatsApp']}</a><br>
         <a href="{c['website']}" style="color:{cyan};text-decoration:none;font-weight:600;">{c['websiteDisplay']}</a>
         &nbsp;·&nbsp; {b['cityCountry']}
       </div>
@@ -379,8 +380,8 @@ h2 span {{ color: #FF7A1C; }}
     </div>
     <div class="cta-box">
       <div>
-        <div class="big">{c['email']} · {c['phone']}</div>
-        <div class="sm">{b['location']} · {c['websiteDisplay']}</div>
+        <div class="big" style="font-size:32px">{c['phoneWhatsApp']}</div>
+        <div class="sm">{c['email']} · {b['location']}</div>
       </div>
       <div class="cta-btn">Start a Project →</div>
     </div>
@@ -437,6 +438,7 @@ h2 span {{ color: #FF7A1C; }}
         p_gh.write_text(gh_svg, encoding="utf-8")
         generated.append(p_gh)
 
+    email_q = quote(c["email"], safe="")
     gh_md = f"""# GitHub Organization / Repository README Brand Snippet
 
 Drop this adaptive `<picture>` block at the top of your `README.md` — GitHub automatically swaps between **Dark** and **Light** banners to match each reader's theme!
@@ -453,8 +455,8 @@ Drop this adaptive `<picture>` block at the top of your `README.md` — GitHub a
 </p>
 
 <p align="center">
-  <a href="{c['website']}"><img src="https://img.shields.io/badge/Website-idsl.com.bd-0E2148?style=for-the-badge" alt="Website"></a>
-  <a href="mailto:{c['email']}"><img src="https://img.shields.io/badge/Email-hello%40idsl.com.bd-18A4E0?style=for-the-badge" alt="Email"></a>
+  <a href="{c['website']}"><img src="https://img.shields.io/badge/Website-{quote(c['websiteDisplay'], safe='')}-0E2148?style=for-the-badge" alt="Website"></a>
+  <a href="mailto:{c['email']}"><img src="https://img.shields.io/badge/Email-{email_q}-18A4E0?style=for-the-badge" alt="Email"></a>
   <a href="{c['website']}"><img src="https://img.shields.io/badge/Dhaka-Bangladesh-FF7A1C?style=for-the-badge" alt="Dhaka, Bangladesh"></a>
 </p>
 ```

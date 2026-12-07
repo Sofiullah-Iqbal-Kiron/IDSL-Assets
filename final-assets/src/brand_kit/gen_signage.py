@@ -81,7 +81,7 @@ body {{ font-family: 'Manrope', sans-serif; background: {bg}; color: {ink}; widt
     <img class="logo" src="{logo_ht}" alt="IDSL">
     <div class="right">
       <div class="services">Web &amp; Software <span>·</span> Automation <span>·</span> IT Support</div>
-      <div class="contact">{c['websiteDisplay']} · {c['phone']}</div>
+      <div class="contact">{c['websiteDisplay']} · {c['phoneWhatsApp']}</div>
       <div class="addr">{b['location']}</div>
     </div>
   </div>
@@ -212,8 +212,8 @@ body {{ font-family: 'Manrope', sans-serif; width: 800px; height: 2000px; overfl
     </div>
     <div class="svcs">{cards_html}</div>
     <div class="foot">
-      <div class="cta">{c['websiteDisplay']} · {c['email']}</div>
-      <div class="info">{c['phone']}</div>
+      <div class="cta">{c['phone']} · WhatsApp Business</div>
+      <div class="info">{c['email']}</div>
       <div class="addr">{b['location']}</div>
     </div>
   </div>

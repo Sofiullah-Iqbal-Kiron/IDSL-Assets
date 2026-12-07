@@ -6,6 +6,7 @@ import cairosvg
 
 from common import (
     BRAND_KIT,
+    PRIVATE_OUTPUTS,
     font_face_css,
     load_config,
     render_html_to_pdf,
@@ -15,15 +16,33 @@ from common import (
 )
 
 
-def build_stationery() -> list[Path]:
-    cfg = load_config()
-    out = BRAND_KIT / "stationery"
+def build_stationery(private: bool = False) -> list[Path]:
+    cfg = load_config(include_private=private)
+    out = (PRIVATE_OUTPUTS if private else BRAND_KIT) / "stationery"
     out.mkdir(parents=True, exist_ok=True)
     generated: list[Path] = []
 
     b = cfg["brand"]
     c = cfg["contact"]
     p = cfg["samplePerson"]
+    pay = cfg["payment"]
+    bank = pay["bank"]
+    tin_inline = f" · TIN: {b['tin']}" if b.get("tin") else ""
+    tin_line = f"TIN: <strong>{b['tin']}</strong><br>" if b.get("tin") else ""
+    if pay.get("redacted"):
+        pay_body = (
+            "<strong>Bank Transfer:</strong> Commercial bank account &amp; routing details provided upon invoice confirmation.<br>"
+            f"<strong>MFS ({pay['mfsProviders']}):</strong> Payment number shared directly on client confirmation.<br>"
+            "<strong>Note:</strong> Please reference invoice <strong>INV-2026-0042</strong> on transfer."
+        )
+    else:
+        pay_body = (
+            f"<strong>Bank:</strong> {bank['bankName']} · <strong>A/C Name:</strong> {bank['accountName']}<br>"
+            f"<strong>A/C No:</strong> {bank['accountNumber']} · <strong>Routing:</strong> {bank['routingNumber']}<br>"
+            f"<strong>Branch:</strong> {bank['branchName']} ({bank['branchDistrict']})<br>"
+            f"<strong>{pay['mfsProviders']}:</strong> {pay['mfsNumber']}<br>"
+            "<strong>Note:</strong> Reference invoice <strong>INV-2026-0042</strong> on transfer."
+        )
 
     logo_h_color = svg_data_uri("idsl-horizontal-color.svg")
     logo_h_dark = svg_data_uri("idsl-horizontal-on-dark.svg")
@@ -102,8 +121,8 @@ body {{ font-family: 'Manrope', sans-serif; background: #1e293b; }}
 .person .role {{ font-size: 7.5pt; font-weight: 600; color: {b_orange}; margin-top: 0.6mm; }}
 .meta {{
   padding-left: 1.5mm; padding-top: 2.5mm; border-top: 0.25mm solid {b_line};
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 4mm;
-  font-size: 6.7pt; color: {b_sub}; line-height: 1.4;
+  display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.4mm 4mm;
+  font-size: 6.5pt; color: {b_sub}; line-height: 1.4;
 }}
 .meta b {{ color: {b_ink}; font-weight: 700; margin-right: 1mm; }}
 .addr {{ grid-column: 1 / -1; color: {b_sub}; opacity: 0.9; }}
@@ -124,10 +143,9 @@ body {{ font-family: 'Manrope', sans-serif; background: #1e293b; }}
       <div class="role">{p['role']}</div>
     </div>
     <div class="meta">
-      <div><b>E</b> {p['email']}</div>
-      <div><b>M</b> {p['phone']}</div>
+      <div class="addr"><b>E</b> {p['email']}</div>
+      <div><b>M / WA Business</b> {p['phone']}</div>
       <div><b>W</b> {c['websiteDisplay']}</div>
-      <div><b>GH</b> {c['socials']['github']}</div>
       <div class="addr">{b['location']}</div>
     </div>
   </div>
@@ -173,7 +191,7 @@ body {{
 .b-tag {{ font-size: 14px; font-weight: 700; color: {b_accent}; text-transform: uppercase; letter-spacing: 0.1em; }}
 .person .name {{ font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }}
 .person .role {{ font-size: 19px; font-weight: 600; color: {b_orange}; margin-top: 4px; }}
-.meta {{ padding-top: 20px; border-top: 1px solid {b_line}; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 16px; color: {b_sub}; }}
+.meta {{ padding-top: 20px; border-top: 1px solid {b_line}; display: grid; grid-template-columns: 1.75fr 1fr; gap: 10px 24px; font-size: 15.5px; color: {b_sub}; }}
 .meta b {{ color: {b_ink}; margin-right: 6px; }}
 .addr {{ grid-column: 1 / -1; }}
 </style></head><body>
@@ -184,8 +202,8 @@ body {{
       <div class="b-top"><img src="{b_logo}" alt="IDSL"><div class="b-tag">Software · Automation · IT</div></div>
       <div class="person"><div class="name">{p['name']}</div><div class="role">{p['role']}</div></div>
       <div class="meta">
-        <div><b>E</b> {p['email']}</div><div><b>M</b> {p['phone']}</div>
-        <div><b>W</b> {c['websiteDisplay']}</div><div><b>GH</b> {c['socials']['github']}</div>
+        <div class="addr"><b>E</b> {p['email']}</div>
+        <div><b>M / WA Business</b> {p['phone']}</div><div><b>W</b> {c['websiteDisplay']}</div>
         <div class="addr">{b['location']}</div>
       </div>
     </div>
@@ -244,9 +262,10 @@ footer .tag {{ color: #0369A1; font-weight: 700; }}
     <header>
       <img src="{logo_h_color}" alt="IDSL">
       <div class="hdr-meta">
-        <strong>{b['fullName']}</strong><br>
+        <strong>{b['fullName']}</strong>{tin_inline}<br>
         {b['location']}<br>
-        {c['email']} · {c['phone']} · {c['websiteDisplay']}
+        {c['phoneWhatsApp']}<br>
+        {c['email']}
       </div>
     </header>
     <main>
@@ -373,48 +392,48 @@ body {{ font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--
 }}
 .toolbar button.sec {{ background: rgba(255,255,255,0.14); }}
 .page {{
-  width: 210mm; min-height: 297mm; margin: 0 auto; position: relative;
-  padding: 16mm 18mm 16mm 18mm; display: flex; flex-direction: column; justify-content: space-between;
+  width: 210mm; height: 297mm; margin: 0 auto; position: relative; overflow: hidden;
+  padding: 13mm 16mm 12mm 16mm; display: flex; flex-direction: column; justify-content: space-between;
   background: var(--bg);
 }}
 .top-bar {{ position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: linear-gradient(90deg, #0E2148 0%, #18A4E0 70%, #FF7A1C 100%); }}
 .logo-dark {{ display: none; }}
 [data-theme="dark"] .logo-dark {{ display: inline-block; }}
 [data-theme="dark"] .logo-light {{ display: none; }}
-header {{ display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 8mm; border-bottom: 0.4mm solid var(--border); }}
-header img {{ height: 15mm; }}
+header {{ display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 6mm; border-bottom: 0.4mm solid var(--border); }}
+header img {{ height: 14mm; }}
 .inv-title {{ text-align: right; }}
-.inv-title h1 {{ font-size: 24pt; font-weight: 800; letter-spacing: -0.02em; }}
+.inv-title h1 {{ font-size: 23pt; font-weight: 800; letter-spacing: -0.02em; }}
 .inv-badge {{
-  display: inline-block; margin-top: 2mm; padding: 1.5mm 4mm; border-radius: 999px;
+  display: inline-block; margin-top: 1.5mm; padding: 1.3mm 4mm; border-radius: 999px;
   background: #FF7A1C; color: #0E2148; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.06em;
 }}
-.meta-grid {{ display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 6mm; margin: 8mm 0; }}
-.box {{ background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4.5mm; font-size: 8.8pt; line-height: 1.55; }}
-.box h3 {{ font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2mm; }}
+.meta-grid {{ display: grid; grid-template-columns: 1.42fr 0.92fr 0.84fr; gap: 5mm; margin: 6mm 0; }}
+.box {{ background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4mm; font-size: 8pt; line-height: 1.5; }}
+.box h3 {{ font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 1.5mm; }}
 .box strong {{ font-weight: 800; color: var(--ink); }}
 .box p {{ color: var(--sub); }}
-table {{ width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 9pt; }}
+table {{ width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 8.8pt; }}
 thead th {{
-  background: #0E2148; color: #FFFFFF; text-align: left; padding: 3.5mm 3.5mm;
-  font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em;
+  background: #0E2148; color: #FFFFFF; text-align: left; padding: 3.2mm 3.5mm;
+  font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.08em;
 }}
 thead th.num, tbody td.num {{ text-align: right; }}
-tbody td {{ padding: 4mm 3.5mm; border-bottom: 0.3mm solid var(--border); vertical-align: top; }}
-tbody td .desc {{ font-size: 8pt; color: var(--sub); margin-top: 1mm; }}
-.summary-row {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10mm; margin-top: 8mm; align-items: start; }}
-.pay-box {{ background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4.5mm; font-size: 8.5pt; line-height: 1.6; color: var(--sub); }}
-.pay-box h4 {{ color: var(--ink); font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2mm; }}
-.totals {{ font-size: 9.5pt; }}
-.totals .row {{ display: flex; justify-content: space-between; padding: 2.2mm 0; border-bottom: 0.25mm solid var(--border); color: var(--sub); }}
+tbody td {{ padding: 3.4mm 3.5mm; border-bottom: 0.3mm solid var(--border); vertical-align: top; }}
+tbody td .desc {{ font-size: 7.8pt; color: var(--sub); margin-top: 0.8mm; }}
+.summary-row {{ display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8mm; margin-top: 6mm; align-items: start; }}
+.pay-box {{ background: var(--subtle); border: 0.3mm solid var(--border); border-radius: 3mm; padding: 4mm; font-size: 8.1pt; line-height: 1.55; color: var(--sub); }}
+.pay-box h4 {{ color: var(--ink); font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5mm; }}
+.totals {{ font-size: 9.2pt; }}
+.totals .row {{ display: flex; justify-content: space-between; padding: 2mm 0; border-bottom: 0.25mm solid var(--border); color: var(--sub); }}
 .totals .row.grand {{
-  border-bottom: 0; border-top: 0.6mm solid #0E2148; margin-top: 2mm; padding-top: 3.5mm;
-  font-size: 13pt; font-weight: 800; color: var(--ink);
+  border-bottom: 0; border-top: 0.6mm solid #0E2148; margin-top: 2mm; padding-top: 3mm;
+  font-size: 12.5pt; font-weight: 800; color: var(--ink);
 }}
 .totals .row.grand span:last-child {{ color: #FF7A1C; }}
-.sign-area {{ display: flex; justify-content: space-between; margin-top: 14mm; font-size: 8.5pt; color: var(--sub); }}
-.sig-col {{ width: 56mm; text-align: center; border-top: 0.35mm solid var(--border); padding-top: 2mm; }}
-footer {{ margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--border); display: flex; justify-content: space-between; font-size: 8pt; color: var(--sub); }}
+.sign-area {{ display: flex; justify-content: space-between; margin-top: 12mm; font-size: 8.2pt; color: var(--sub); }}
+.sig-col {{ width: 62mm; text-align: center; border-top: 0.35mm solid var(--border); padding-top: 2mm; }}
+footer {{ margin-top: 5mm; padding-top: 3.5mm; border-top: 0.3mm solid var(--border); display: flex; justify-content: space-between; font-size: 8pt; color: var(--sub); }}
 </style>
 </head>
 <body>
@@ -439,7 +458,7 @@ footer {{ margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--borde
         <div class="box">
           <h3>From</h3>
           <strong>{b['fullName']}</strong>
-          <p>{b['location']}<br>{c['email']}<br>{c['phone']}</p>
+          <p>{p['name']} ({p['role']})<br>{b['location']}<br>{tin_line}{c['phoneWhatsApp']}<br>{c['email']}</p>
         </div>
         <div class="box">
           <h3>Bill To</h3>
@@ -476,9 +495,7 @@ footer {{ margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--borde
       <div class="summary-row">
         <div class="pay-box">
           <h4>Payment Instructions</h4>
-          <strong>Bank Transfer:</strong> Isaac Digital Solution Lab · A/C: XXXX-XXXX-XXXX (Dhaka)<br>
-          <strong>MFS (bKash / Nagad Merchant):</strong> {c['phone']}<br>
-          <strong>Terms:</strong> Please reference invoice number <strong>INV-2026-0042</strong> on transfer.
+          {pay_body}
         </div>
         <div class="totals">
           <div class="row"><span>Subtotal</span><span>৳ 135,000</span></div>
@@ -489,11 +506,11 @@ footer {{ margin-top: 8mm; padding-top: 4mm; border-top: 0.3mm solid var(--borde
       </div>
       <div class="sign-area">
         <div class="sig-col">Client Acceptance</div>
-        <div class="sig-col">Authorised Signature · IDSL</div>
+        <div class="sig-col">{p['name']} · {p['role']}, IDSL</div>
       </div>
     </div>
     <footer>
-      <div>{b['fullName']} · {c['websiteDisplay']}</div>
+      <div>{b['fullName']}{tin_inline} · {c['websiteDisplay']}</div>
       <div>{b['tagline']}</div>
     </footer>
   </div>
@@ -584,7 +601,7 @@ footer b {{ color: {cyan_t}; }}
       <div class="meta-item"><label>Prepared For</label><div>Client Organization Name</div><small>Dhaka, Bangladesh</small></div>
       <div class="meta-item"><label>Prepared By</label><div>{b['fullName']}</div><small>{p['name']} · {p['role']}</small></div>
       <div class="meta-item"><label>Document Reference</label><div>PROP-IDSL-2026-01</div><small>Valid for 30 calendar days</small></div>
-      <div class="meta-item"><label>Contact</label><div>{c['email']}</div><small>{c['phone']} · {c['websiteDisplay']}</small></div>
+      <div class="meta-item"><label>Contact</label><div>{c['email']}</div><small>{c['phoneWhatsApp']}</small></div>
     </div>
     <footer>
       <div>{b['location']}</div>
@@ -649,9 +666,9 @@ body {{ font-family: 'Manrope', sans-serif; }}
   font-size: 7.5pt; font-weight: 800; letter-spacing: 0.1em; color: {accent}; text-align: center;
 }}
 .foot {{ text-align: center; font-size: 6pt; color: {sub}; border-top: 0.25mm solid {border}; padding-top: 2mm; }}
-.back-box {{ background: {bg2}; border: 0.3mm solid {border}; border-radius: 2.5mm; padding: 3.5mm; font-size: 6.5pt; line-height: 1.55; color: {sub}; }}
+.back-box {{ background: {bg2}; border: 0.3mm solid {border}; border-radius: 2.5mm; padding: 2.5mm 2.6mm; font-size: 5.3pt; line-height: 1.45; color: {sub}; overflow-wrap: anywhere; }}
 .back-box b {{ color: {ink}; }}
-.sym-back {{ width: 14mm; margin: 2mm auto; display: block; }}
+.sym-back {{ width: 11mm; margin: 1mm auto; display: block; }}
 </style>
 </head>
 <body>
@@ -675,7 +692,7 @@ body {{ font-family: 'Manrope', sans-serif; }}
       <img class="sym-back" src="{sym_u}" alt="IDSL">
       <div class="back-box" style="margin-top:3mm">
         <b>Email:</b> {p['email']}<br>
-        <b>Phone:</b> {p['phone']}<br>
+        <b>Phone / WA Business:</b> {p['phone']}<br>
         <b>Blood Group:</b> {p['bloodGroup']}<br>
         <b>Valid:</b> Active Employee
       </div>
